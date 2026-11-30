@@ -1,11 +1,11 @@
 {
   "apiBase": "https://api.apiverve.com",
-  "version": "1.1.5",
-  "generatedAt": 1795459613625,
+  "version": "1.1.6",
+  "generatedAt": 1796067953329,
   "apis": {
     "acronymexpander": {
       "title": "Acronym Expander",
-      "description": "Acronym Expander resolves acronyms and abbreviations into their full meanings, complete with subject categories and definitions. Submit any short term up to 20 characters to get matching expansions and explanations for each domain.",
+      "description": "Acronym Expander resolves acronyms and abbreviations into their full meanings, each with a category and a short description. Submit any short term up to 20 characters to get up to five meanings, most common first, from a dataset of about 67,000 acronyms built from Wikidata, the US National Library of Medicine and US government lists.",
       "category": "Text Processing",
       "method": "GET",
       "path": "/v1/acronymexpander",
@@ -375,9 +375,34 @@
         }
       ]
     },
+    "animallookup": {
+      "title": "Animal Lookup",
+      "description": "Animal Lookup finds a species by common or scientific name and returns its English names, taxonomy from kingdom to genus and IUCN conservation status. Paid plans add maximum recorded lifespan, adult mass and length, gestation or incubation, litter or clutch size, weaning, sexual maturity, activity cycle, home range and population density. Covers about 8,600 species: over 5,300 mammals plus birds, reptiles, amphibians and fish.",
+      "category": "Science",
+      "method": "GET",
+      "path": "/v1/animallookup",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Common or scientific name, e.g. lion, grey wolf or Panthera leo",
+          "example": "lion"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum animals to return (1-25). Free plans get up to 3",
+          "example": 10
+        }
+      ]
+    },
     "antonym": {
       "title": "Antonym Finder",
-      "description": "Antonym Finder is an antonym lookup API that finds words with opposite meanings along with their parts of speech across supported languages. Pass any term and an optional language code to receive an array of antonyms.",
+      "description": "Antonym Finder is an antonym lookup API that returns words with opposite meanings and the part of speech of the word, from Open English WordNet. Pass any English word, or set language to get antonyms in one of 22 other languages such as Spanish, Italian, Japanese or Chinese.",
       "category": "Text Processing",
       "method": "GET",
       "path": "/v1/antonym",
@@ -395,7 +420,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Language to return the antonyms in. Defaults to English",
+          "description": "Language of the antonyms, as an English name or ISO code (Spanish, es, es-MX). Defaults to English. Supported: English, Spanish, Catalan, Galician, Basque, Italian, Finnish, Croatian, Bulgarian, Icelandic, Albanian, Swedish, Greek, Indonesian, Malay, Chinese, Japanese, Polish, Thai, Danish, Hebrew, Norwegian Bokmål and Norwegian Nynorsk; any other value returns a 400.",
           "example": "Spanish"
         }
       ]
@@ -464,6 +489,39 @@
           "type": "string",
           "description": "The ASN you want to get information about, such as AS15169, AS 15169, ASN15169 or 15169",
           "example": "AS15169"
+        }
+      ]
+    },
+    "audiotranscription": {
+      "title": "Audio Transcription",
+      "description": "Audio Transcription converts speech in an audio or video file into text. Upload the file or send a public URL and get the full transcript, timed segments with start and end seconds, and the spoken language, detected automatically from 99 languages or set by you. Paid plans add word-level timestamps and confidence scores. Long recordings are transcribed in windows you continue with offset.",
+      "category": "AI/Computer Vision",
+      "method": "POST",
+      "path": "/v1/audiotranscription",
+      "params": [
+        {
+          "name": "language",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 639-1 code of the spoken language, such as en or es; detected automatically when omitted",
+          "example": "en"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Second of the file to start from, to continue a long file with the nextOffset of the previous call; 0 when omitted",
+          "example": 0
+        },
+        {
+          "name": "wordTimestamps",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Add each word's start and end time and confidence to the segments",
+          "example": false
         }
       ]
     },
@@ -932,8 +990,8 @@
     },
     "birthchart": {
       "title": "Birth Chart",
-      "description": "Birth Chart calculates a tropical natal chart from a birth date, time and location. It returns the sun, moon and rising signs, the ascendant and midheaven, and each planet's sign, degree and retrograde flag. Paid plans add the 12 house cusps, each planet's house, the major aspects and the element and modality balance.",
-      "category": "Astrology",
+      "description": "Birth Chart calculates a tropical natal chart from a birth date, time and location. It returns the sun, moon and rising signs, the ascendant and midheaven, and each planet's sign, degree and retrograde flag. Paid plans add the 12 house cusps, each planet's house, the major aspects and the element and modality balance. For entertainment purposes only.",
+      "category": "Entertainment",
       "method": "GET",
       "path": "/v1/birthchart",
       "params": [
@@ -989,7 +1047,7 @@
     },
     "birthstones": {
       "title": "Birthstones",
-      "description": "Birthstones is a comprehensive lookup API for birthstone information. It returns detailed data about gemstones associated with each birth month, including the primary stone, alternate stones, colors, meanings, and zodiac associations.",
+      "description": "Birthstones is a comprehensive lookup API for birthstone information. It returns detailed data about gemstones associated with each birth month, including the primary stone, alternate stones, colors, meanings, and zodiac associations. For entertainment purposes only.",
       "category": "Reference Data",
       "method": "GET",
       "path": "/v1/birthstones",
@@ -1056,7 +1114,7 @@
     },
     "bmicalculator": {
       "title": "BMI Calculator",
-      "description": "BMI Calculator is a BMI API that computes Body Mass Index, its category and the healthy weight range for a given height, plus BMR (Basal Metabolic Rate), TDEE (Total Daily Energy Expenditure), calorie targets and macronutrient recommendations for fitness and health applications.",
+      "description": "BMI Calculator is a BMI API that computes Body Mass Index, its category and the healthy weight range for a given height, plus BMR (Basal Metabolic Rate), TDEE (Total Daily Energy Expenditure), calorie targets and macronutrient recommendations for fitness and health applications. Automated estimate; not medical advice.",
       "category": "Health/Wellness",
       "method": "GET",
       "path": "/v1/bmicalculator",
@@ -1212,7 +1270,7 @@
     },
     "caloriesburned": {
       "title": "Calories Burned",
-      "description": "Calories Burned estimates the energy any of 1,100+ activities uses, from running and cycling to gardening and office work. Search by name or Compendium code, pass body weight in kg or lb and a duration, and get calories per hour and in total with the MET value, its Compendium code and the intensity class. Personalise with age, sex and height or a measured RMR, or ask how long it takes to burn a calorie target.",
+      "description": "Calories Burned estimates the energy any of 1,100+ activities uses, from running and cycling to gardening and office work. Search by name or Compendium code, pass body weight in kg or lb and a duration, and get calories per hour and in total with the MET value, its Compendium code and the intensity class. Personalise with age, sex and height or a measured RMR, or ask how long it takes to burn a calorie target. Automated estimate; not medical advice.",
       "category": "Health/Wellness",
       "method": "GET",
       "path": "/v1/caloriesburned",
@@ -1589,6 +1647,55 @@
         }
       ]
     },
+    "catbreeds": {
+      "title": "Cat Breeds",
+      "description": "Cat Breeds returns breed records by name or alternate name, or filtered by country of origin, size, coat type and lower-allergen status. Every plan gets the breed name, other names, origin, registry status, size, coat, wild ancestry and parent breeds. Paid plans add weight and lifespan ranges, temperament traits, 1-5 ratings for energy, grooming, shedding, voice and affection, the lower-allergen flag and a short description. Covers 94 breeds.",
+      "category": "Data Lookup",
+      "method": "GET",
+      "path": "/v1/catbreeds",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Breed name, alternate name or partial name, e.g. maine coon, sphynx or rex. Use name or at least one filter",
+          "example": "maine coon"
+        },
+        {
+          "name": "origin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Country of origin, e.g. Thailand, United Kingdom, USA",
+          "example": "Thailand"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Body size",
+          "example": "large"
+        },
+        {
+          "name": "coat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Coat type",
+          "example": "curly"
+        },
+        {
+          "name": "hypoallergenic",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "true for breeds commonly described as lower-allergen, false for the rest",
+          "example": true
+        }
+      ]
+    },
     "charades": {
       "title": "Charades Generator",
       "description": "Charades Generator provides random words from curated categories perfect for playing the classic charades acting game.",
@@ -1690,8 +1797,8 @@
     },
     "chinesezodiac": {
       "title": "Chinese Zodiac",
-      "description": "Chinese Zodiac returns the zodiac animal, element, and characteristics for any birth date. Accurately accounts for the Chinese lunar calendar - the zodiac year starts on Chinese New Year, not January 1st.",
-      "category": "Astrology",
+      "description": "Chinese Zodiac returns the zodiac animal, element, and characteristics for any birth date. Accurately accounts for the Chinese lunar calendar - the zodiac year starts on Chinese New Year, not January 1st. For entertainment purposes only.",
+      "category": "Entertainment",
       "method": "GET",
       "path": "/v1/chinesezodiac",
       "params": [
@@ -1983,6 +2090,55 @@
           "type": "boolean",
           "description": "Whether to include emojis in the comments",
           "example": true
+        }
+      ]
+    },
+    "commodityprices": {
+      "title": "Commodity Prices",
+      "description": "Commodity Prices returns the World Bank Pink Sheet's monthly average price for 58 agricultural, fertilizer and base metal commodities: copper, aluminum, nickel, zinc, tin, iron ore, wheat, maize, rice, soybeans, coffee, cocoa, sugar, cotton, palm oil, urea and more. Each price comes with the previous month, the monthly change, the year-over-year change and the 12-month range, with monthly history back to 1960.",
+      "category": "Finance",
+      "method": "GET",
+      "path": "/v1/commodityprices",
+      "params": [
+        {
+          "name": "commodity",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Commodity id or common name, a comma-separated list (paid plans), or all (paid plans). Metals: aluminum, copper, lead, nickel, tin, zinc, iron_ore. Grains: wheat_hrw, wheat_srw, maize, rice_thai_5, rice_thai_25, rice_thai_a1, rice_vietnam_5, barley, sorghum. Oils and meals: soybeans, soybean_oil, soybean_meal, palm_oil, palm_kernel_oil, coconut_oil, rapeseed_oil, sunflower_oil, groundnuts, groundnut_oil, fish_meal. Beverages: coffee_arabica, coffee_robusta, cocoa, tea, tea_colombo, tea_kolkata, tea_mombasa. Other food: sugar, sugar_us, sugar_eu, banana_us, banana_europe, orange, beef, chicken, lamb, shrimp. Raw materials: cotton, rubber_tsr20, rubber_rss3, tobacco, logs_cameroon, logs_malaysia, sawnwood_cameroon, sawnwood_malaysia, plywood. Fertilizers: urea, dap, tsp, phosphate_rock, potassium_chloride. Common names work too: corn, wheat, rice, coffee, aluminium, potash.",
+          "example": "copper"
+        },
+        {
+          "name": "group",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Every commodity in a group instead of a commodity list (paid plans): base_metals, grains, oils_and_meals, beverages, other_food, raw_materials, timber or fertilizers.",
+          "example": "base_metals"
+        },
+        {
+          "name": "unit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Mass unit to price per: metric_ton, kg, lb, short_ton or long_ton. Applies to commodities published per metric ton or per kilogram; the others keep their published unit. Defaults to each commodity's published unit.",
+          "example": "lb"
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Month to look up (YYYY-MM), back to 1960-01. Omit for the latest month.",
+          "example": "2024-06"
+        },
+        {
+          "name": "history",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Months of history to include, ending at the returned month (1-240).",
+          "example": 12
         }
       ]
     },
@@ -2628,6 +2784,79 @@
         }
       ]
     },
+    "cvelookup": {
+      "title": "CVE Lookup",
+      "description": "CVE Lookup returns a vulnerability by its CVE id: description, status, dates, severity, CVSS score, CWE weaknesses and whether it is known to be exploited (CISA KEV). Search by product or vendor, filtered by severity or year. Paid plans add every CVSS vector (4.0, 3.1, 3.0, 2.0), affected products with version ranges, references, KEV due dates and ransomware use, and the EPSS exploit probability. Data is refreshed weekly, so a CVE can be up to a week behind NVD.",
+      "category": "Security",
+      "method": "GET",
+      "path": "/v1/cvelookup",
+      "params": [
+        {
+          "name": "cve",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "CVE id, for example CVE-2021-44228. Use cve to look up one CVE, or product and/or vendor to search",
+          "example": "CVE-2021-44228"
+        },
+        {
+          "name": "product",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Product name to search, for example log4j or http_server",
+          "example": "log4j"
+        },
+        {
+          "name": "vendor",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Vendor name to search or to narrow a product search, for example apache",
+          "example": "apache"
+        },
+        {
+          "name": "severity",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search filter: only CVEs with this headline severity",
+          "example": "critical"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Search filter: only CVEs with this id year or published in this year",
+          "example": 2024
+        },
+        {
+          "name": "exploited",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Search filter: only CVEs in the CISA Known Exploited Vulnerabilities catalog",
+          "example": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Search results per page, 1-25 (10 when omitted)",
+          "example": 10
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Search page number, starting at 1",
+          "example": 1
+        }
+      ]
+    },
     "dadjokes": {
       "title": "Dad Jokes",
       "description": "Dad Jokes delivers a random dad joke with every request. Send a plain GET call without parameters to receive a clean punchline ready for display.",
@@ -2777,7 +3006,7 @@
     },
     "didyoumean": {
       "title": "Did You Mean",
-      "description": "Did You Mean suggests spelling corrections for misspelled search queries and phrases. Pass any text string to receive the original query along with a list of alternate spelling suggestions.",
+      "description": "Did You Mean suggests spelling corrections for misspelled search queries and phrases. Pass any text to receive the corrected query first, then up to two close alternatives; a correctly spelled query comes back as itself.",
       "category": "Text Processing",
       "method": "GET",
       "path": "/v1/didyoumean",
@@ -2788,7 +3017,7 @@
           "required": true,
           "type": "string",
           "description": "The text you want to check for spelling mistakes",
-          "example": "what weather today is"
+          "example": "recieve teh pakage"
         }
       ]
     },
@@ -3101,9 +3330,26 @@
         }
       ]
     },
+    "domainrank": {
+      "title": "Domain Rank",
+      "description": "Domain Rank returns the popularity rank of a domain among 145 million registered domains, measured by harmonic centrality in Common Crawl's open web graph, with its percentile, band and the crawl it came from. Paid plans add the PageRank position, hosts crawled, and a backlink rank from referring subnets with its TLD rank, previous rank and change, plus referring subnet and IP counts. Subdomains and URLs resolve to their registered domain.",
+      "category": "Domain Data",
+      "method": "GET",
+      "path": "/v1/domainrank",
+      "params": [
+        {
+          "name": "domain",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Domain, hostname or web address, for example wikipedia.org or https://www.bbc.co.uk/news",
+          "example": "google.com"
+        }
+      ]
+    },
     "dtclookup": {
       "title": "DTC Lookup",
-      "description": "DTC Lookup explains OBD-II diagnostic trouble codes such as P0301 or U0100. It returns the code's system and standard title, which warning light it turns on, and on paid plans the full description, likely causes ranked by likelihood, symptoms, repair difficulty, estimated cost and labor hours, and related codes. Carmaker-specific codes are covered for 32 makes.",
+      "description": "DTC Lookup explains OBD-II diagnostic trouble codes such as P0301 or U0100. It returns the code's system and standard title, which warning light it turns on, and on paid plans the full description, likely causes ranked by likelihood, symptoms, repair difficulty, estimated cost and labor hours, and related codes. Carmaker codes cover 41 makes, among them Toyota, Hyundai, Honda, Peugeot and Land Rover, plus VW Group 5-digit VCDS codes such as 00532 and Tesla alert ids.",
       "category": "Transportation",
       "method": "GET",
       "path": "/v1/dtclookup",
@@ -3113,7 +3359,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The OBD-II trouble code: P, B, C or U followed by four characters, for example P0301, U0100 or P2BAC. A VAG (VW, Audi, SEAT, Skoda) 5-digit code in the OBD-II ranges is also accepted, for example 16684 for P0300",
+          "description": "The OBD-II trouble code: P, B, C or U followed by four characters, for example P0301, U0100 or P2BAC. A VAG (VW, Audi, SEAT, Skoda, Cupra) 5-digit code is also accepted, for example 00532, or 16684 for P0300, and so is a Tesla alert id such as BMS_a001. A 2-digit UDS failure type may follow the code, for example P0420-13",
           "example": "P0301"
         },
         {
@@ -3121,7 +3367,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "The vehicle make, for carmaker-specific codes, for example Ford, Chevrolet, Audi or Lexus. Brands that share a code list answer from it, so Audi, SEAT and Skoda use the Volkswagen list and Lexus uses Toyota's",
+          "description": "The vehicle make, for carmaker-specific codes, for example Ford, Chevrolet, Toyota, Hyundai, Peugeot or Land Rover. Brands that share a code list answer from it, so Audi, SEAT and Skoda use the Volkswagen list , Lexus uses Toyota's, Kia uses Hyundai's and Citroën and DS use Peugeot's",
           "example": "Ford"
         },
         {
@@ -3136,7 +3382,7 @@
     },
     "duedatecalculator": {
       "title": "Due Date Calculator",
-      "description": "Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information.",
+      "description": "Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information. Automated estimate; not medical advice.",
       "category": "Lifestyle",
       "method": "GET",
       "path": "/v1/duedatecalculator",
@@ -3274,7 +3520,7 @@
     },
     "emailvalidator": {
       "title": "Email Validator",
-      "description": "Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records (including null MX and the A-record fallback), checks for SPF and DMARC, flags disposable, role and free-provider addresses, and returns a normalized address for spotting duplicates. Paid plans add a risk score, typo correction, the mail provider and what a role mailbox is for (support, billing, noreply and so on).",
+      "description": "Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, flags disposable, role and free-provider addresses, and returns a normalized address for spotting duplicates. Paid plans add a risk score, typo correction, the mail provider and what a role mailbox is for (support, billing, noreply and so on).",
       "category": "Data Validation",
       "method": "GET",
       "path": "/v1/emailvalidator",
@@ -3640,6 +3886,71 @@
         }
       ]
     },
+    "exoplanets": {
+      "title": "Exoplanets",
+      "description": "Exoplanets returns NASA Exoplanet Archive data for about 6,000 confirmed planets outside the solar system. Look one up by name, list a star system, or filter by discovery method, year, planet type or habitable zone. Every plan gets the discovery facts, orbital period, radius, mass, planet type and distance. Paid plans add orbit shape, temperatures, density, sunlight received, the habitable-zone flag and host star physics.",
+      "category": "Science",
+      "method": "GET",
+      "path": "/v1/exoplanets",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Planet name, e.g. Kepler-22 b or Proxima Cen b; spacing, case and hyphens are ignored. A host star name lists its planets",
+          "example": "Kepler-22 b"
+        },
+        {
+          "name": "host",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Host star name, e.g. TRAPPIST-1, to list every planet in that system innermost first",
+          "example": "TRAPPIST-1"
+        },
+        {
+          "name": "method",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Discovery method filter: transit, radial velocity (rv), imaging, microlensing, astrometry, transit timing variations, eclipse timing variations, pulsar timing, pulsation timing variations, orbital brightness modulation or disk kinematics",
+          "example": "transit"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Discovery year filter, e.g. 2016",
+          "example": 2016
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Planet type filter: terrestrial, super-earth, neptune-like or gas giant",
+          "example": "super-earth"
+        },
+        {
+          "name": "habitable",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "true lists only planets in the optimistic habitable zone (0.32 to 1.78 times Earth's sunlight); false only those outside it",
+          "example": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum planets to return, 1 to 100. Free plans get up to 10",
+          "example": 25
+        }
+      ]
+    },
     "facedetect": {
       "title": "Face Detector",
       "description": "Face Detector is a face detection API that analyzes an image and reports whether it contains human faces. Paid plans add the face count and bounding box coordinates with a confidence score for each detected face.",
@@ -3806,7 +4117,7 @@
     },
     "financialratios": {
       "title": "Financial Ratios",
-      "description": "Financial Ratios returns the key profitability, liquidity, leverage, efficiency and cash-flow ratios for a US public company by ticker - margins, ROE, ROA, current ratio, debt-to-equity, interest coverage, asset turnover, FCF margin and more - all computed from SEC filing data. On paid plans, valuation=true adds market cap, P/E, P/S, P/B and earnings yield against the latest stored share price.",
+      "description": "Financial Ratios returns the key profitability, liquidity, leverage, efficiency and cash-flow ratios for a US public company by ticker - margins, ROE, ROA, current ratio, debt-to-equity, interest coverage, asset turnover, FCF margin and more - all computed from SEC filing data. On paid plans, valuation=true adds market cap, P/E, P/S, P/B and earnings yield against the latest stored share price. Not investment advice.",
       "category": "Finance",
       "method": "GET",
       "path": "/v1/financialratios",
@@ -3845,7 +4156,7 @@
     },
     "fortunecookie": {
       "title": "Fortune Cookie Generator",
-      "description": "Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes.",
+      "description": "Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes. For entertainment purposes only.",
       "category": "Games",
       "method": "GET",
       "path": "/v1/fortunecookie",
@@ -3857,31 +4168,6 @@
           "type": "string",
           "description": "Optional fortune type: wisdom, prediction, advice, humor or motivational (case-insensitive); omitted or unrecognised picks a type at random",
           "example": "humor"
-        }
-      ]
-    },
-    "fortuneteller": {
-      "title": "Fortune Teller",
-      "description": "Fortune Teller uses AI to generate personalized mystical fortunes across multiple categories including love, career, health, wealth, and travel.",
-      "category": "Entertainment",
-      "method": "GET",
-      "path": "/v1/fortuneteller",
-      "params": [
-        {
-          "name": "category",
-          "in": "query",
-          "required": false,
-          "type": "string",
-          "description": "Fortune category",
-          "example": "general"
-        },
-        {
-          "name": "question",
-          "in": "query",
-          "required": false,
-          "type": "string",
-          "description": "Optional question for personalized fortune (max 500 characters)",
-          "example": "What does the future hold for me?"
         }
       ]
     },
@@ -3899,6 +4185,23 @@
           "type": "string",
           "description": "The IP address to get the fully qualified domain name of",
           "example": "199.30.24.0"
+        }
+      ]
+    },
+    "fundingrounds": {
+      "title": "Funding Rounds",
+      "description": "Funding Rounds returns the SEC Form D notices that private companies and funds file when they raise money under Regulation D: offering size, amount sold, amount remaining, number of investors, minimum investment, securities offered, exemptions claimed, industry and date of first sale, with the issuer's address and filing history. Search by company name or look up by SEC CIK.",
+      "category": "Finance",
+      "method": "GET",
+      "path": "/v1/fundingrounds",
+      "params": [
+        {
+          "name": "cik",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The issuer's SEC Central Index Key, with or without leading zeros. Find it with the name search.",
+          "example": "1570843"
         }
       ]
     },
@@ -4399,8 +4702,8 @@
     },
     "horoscope": {
       "title": "Horoscope",
-      "description": "Horoscope fetches daily horoscope readings and sign details for any of the twelve zodiac signs. Pass a sign name to receive today's forecast text; paid tiers add birthdate lookups, mood, lucky numbers, sign compatibility, and sign facts like the ruling planet, opposite sign, brightest star and days until the sign's season.",
-      "category": "Astrology",
+      "description": "Horoscope fetches daily horoscope readings and sign details for any of the twelve zodiac signs. Pass a sign name to receive today's forecast text; paid tiers add birthdate lookups, mood, lucky numbers, sign compatibility, and sign facts like the ruling planet, opposite sign, brightest star and days until the sign's season. For entertainment purposes only.",
+      "category": "Entertainment",
       "method": "GET",
       "path": "/v1/horoscope",
       "params": [
@@ -4796,7 +5099,7 @@
     },
     "imeigenerator": {
       "title": "IMEI Generator",
-      "description": "IMEI Generator creates valid International Mobile Equipment Identity (IMEI) numbers with proper Luhn checksum validation for mobile devices.",
+      "description": "IMEI Generator creates valid International Mobile Equipment Identity (IMEI) numbers with proper Luhn checksum validation for mobile devices. For QA, testing and sample data only; not for assigning to real devices.",
       "category": "Data Generation",
       "method": "GET",
       "path": "/v1/imeigenerator",
@@ -4885,7 +5188,7 @@
     },
     "incometaxcalculator": {
       "title": "Income Tax Calculator",
-      "description": "Income Tax Calculator computes US federal income tax and take-home pay from gross income and filing status. It outputs total tax owed, effective and marginal rates, standard deductions, and net monthly income, can add Social Security and Medicare (FICA) for true take-home pay, and with state=NY adds that state's income tax on the same income.",
+      "description": "Income Tax Calculator computes US federal income tax and take-home pay from gross income and filing status. It outputs total tax owed, effective and marginal rates, standard deductions, and net monthly income, can add Social Security and Medicare (FICA) for true take-home pay, and with state=NY adds that state's income tax on the same income. Automated estimate; not tax advice.",
       "category": "Finance",
       "method": "GET",
       "path": "/v1/incometaxcalculator",
@@ -5885,6 +6188,23 @@
         }
       ]
     },
+    "leilookup": {
+      "title": "LEI Lookup",
+      "description": "LEI Lookup returns the GLEIF record for any of the 3.5 million Legal Entity Identifiers: legal name, legal form, jurisdiction, registered and headquarters address, registration authority ID, entity and registration status and renewal date, plus direct and ultimate parents, fund managers and branch head offices. Search by the start of a legal name to find an entity's LEI.",
+      "category": "Finance",
+      "method": "GET",
+      "path": "/v1/leilookup",
+      "params": [
+        {
+          "name": "lei",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The 20-character Legal Entity Identifier. Spaces and dashes are ignored; letters may be lower case.",
+          "example": "G5GSEF7VJP5I7OUK5573"
+        }
+      ]
+    },
     "lemmatizer": {
       "title": "Text Lemmatizer",
       "description": "Text Lemmatizer reduces inflected words in submitted text down to their dictionary base forms. It confirms when valid lemmas exist, while paid plans return each lemma with its occurrence count.",
@@ -6185,66 +6505,9 @@
         }
       ]
     },
-    "lotterypicker": {
-      "title": "Lottery Number Generator",
-      "description": "Lottery Number Generator creates random lottery numbers for various popular games including Powerball, Mega Millions, EuroMillions, and custom lottery configurations.",
-      "category": "Games",
-      "method": "GET",
-      "path": "/v1/lotterypicker",
-      "params": [
-        {
-          "name": "game",
-          "in": "query",
-          "required": false,
-          "type": "string",
-          "description": "Lottery game preset; pick3 and pick4 are US daily digit games (each digit 0-9, repeats allowed, order kept) and uklotto is the UK Lotto 6 from 59",
-          "example": "powerball"
-        },
-        {
-          "name": "numbers",
-          "in": "query",
-          "required": false,
-          "type": "integer",
-          "description": "Number of main numbers to pick (for custom game)",
-          "example": 6
-        },
-        {
-          "name": "max",
-          "in": "query",
-          "required": false,
-          "type": "integer",
-          "description": "Maximum number for main numbers (for custom game)",
-          "example": 49
-        },
-        {
-          "name": "bonus",
-          "in": "query",
-          "required": false,
-          "type": "integer",
-          "description": "Number of bonus numbers (for custom game)",
-          "example": 1
-        },
-        {
-          "name": "tickets",
-          "in": "query",
-          "required": false,
-          "type": "integer",
-          "description": "Number of tickets to generate",
-          "example": 3
-        },
-        {
-          "name": "bonusmax",
-          "in": "query",
-          "required": false,
-          "type": "integer",
-          "description": "Highest value a bonus ball can take. Only applies when game is custom; named games use their own rules",
-          "example": 26
-        }
-      ]
-    },
     "lovecalculator": {
       "title": "Love Calculator",
-      "description": "Love Calculator calculates romantic compatibility between any two names, returning a match percentage and summary text. Paid plans add detailed compatibility advice for the pair.",
+      "description": "Love Calculator calculates romantic compatibility between any two names, returning a match percentage and summary text. Paid plans add detailed compatibility advice for the pair. For entertainment purposes only.",
       "category": "Entertainment",
       "method": "GET",
       "path": "/v1/lovecalculator",
@@ -6319,7 +6582,7 @@
     },
     "magic8ball": {
       "title": "Magic 8-Ball",
-      "description": "Magic 8-Ball is a fun tool that provides random predictions and answers like the classic toy. It returns one of 20 classic Magic 8-Ball responses categorized as affirmative, negative, or non-committal.",
+      "description": "Magic 8-Ball is a fun tool that provides random predictions and answers like the classic toy. It returns one of 20 classic Magic 8-Ball responses categorized as affirmative, negative, or non-committal. For entertainment purposes only.",
       "category": "Entertainment",
       "method": "GET",
       "path": "/v1/magic8ball",
@@ -6676,7 +6939,7 @@
     },
     "menstrualcycle": {
       "title": "Menstrual Cycle Calculator",
-      "description": "Menstrual Cycle Calculator is a period tracker API that predicts future menstrual cycles, fertile windows, and ovulation dates from the last period date and the average cycle and period length.",
+      "description": "Menstrual Cycle Calculator is a period tracker API that predicts future menstrual cycles, fertile windows, and ovulation dates from the last period date and the average cycle and period length. Automated estimate; not medical advice.",
       "category": "Lifestyle",
       "method": "GET",
       "path": "/v1/menstrualcycle",
@@ -6809,7 +7072,7 @@
     "moonphases": {
       "title": "Moon Phases",
       "description": "Moon Phases calculates the current lunar phase, illumination percentage, and lunar age for today. It reports waxing or waning status, Earth-moon distance in Earth radii and kilometers, the next principal phase and emoji representations, while paid plans add custom date queries and the dates of the next new moon, first quarter, full moon and last quarter.",
-      "category": "Astrology",
+      "category": "Science",
       "method": "GET",
       "path": "/v1/moonphases",
       "params": [
@@ -6834,7 +7097,7 @@
     "moonposition": {
       "title": "Moon Position",
       "description": "Moon Position calculates the moon's altitude in the sky for any latitude and longitude coordinates. Provide an optional time of day to determine lunar elevation; paid plans add custom dates, azimuth, and distance.",
-      "category": "Astrology",
+      "category": "Science",
       "method": "GET",
       "path": "/v1/moonposition",
       "params": [
@@ -6946,7 +7209,7 @@
     },
     "mortgagecalculator": {
       "title": "Mortgage Calculator",
-      "description": "Mortgage Calculator computes monthly and annual loan payments from principal, interest rate, and term. It breaks totals down by principal, interest, property tax, insurance, and HOA dues and returns the loan-to-value ratio, with paid plans adding full amortization schedules, PMI and its removal date, payoff dates, and extra-payment scenarios showing months and interest saved.",
+      "description": "Mortgage Calculator computes monthly and annual loan payments from principal, interest rate, and term. It breaks totals down by principal, interest, property tax, insurance, and HOA dues and returns the loan-to-value ratio, with paid plans adding full amortization schedules, PMI and its removal date, payoff dates, and extra-payment scenarios showing months and interest saved. Not financial advice.",
       "category": "Finance",
       "method": "POST",
       "path": "/v1/mortgagecalculator",
@@ -7155,7 +7418,7 @@
     },
     "movielookup": {
       "title": "Movie Lookup",
-      "description": "Movie Lookup returns the record of a film from its title, IMDb id or Wikidata id: release year and date, runtime, genres, countries, languages, director and cast. Paid plans add writers, producers, composer, cinematographer, editor, studios, distributors, awards, box office, budget, filming locations, franchise links and APIVerve's own 0-100 movie rating with acclaim and popularity scores. Covers about 450,000 films and filmed works: features, animation, documentaries, shorts, TV films and specials, music videos and more.",
+      "description": "Movie Lookup returns the record of a film from its title, IMDb id or Wikidata id: release year and date, runtime, genres, countries, languages, director and cast. Paid plans add writers, producers, composer, cinematographer, editor, studios, distributors, awards, box office, budget, filming locations, franchise links and a 0-100 movie rating with acclaim and popularity scores. Covers about 450,000 films and filmed works: features, animation, documentaries, shorts, TV films, music videos and more.",
       "category": "Entertainment",
       "method": "GET",
       "path": "/v1/movielookup",
@@ -7393,7 +7656,7 @@
           "in": "query",
           "required": false,
           "type": "boolean",
-          "description": "Include adult/relationship-focused statements",
+          "description": "Include mature (18+) and relationship-focused statements",
           "example": false
         }
       ]
@@ -7680,7 +7943,7 @@
     },
     "ovulationcalculator": {
       "title": "Ovulation Calculator",
-      "description": "Ovulation Calculator estimates ovulation dates, fertile windows, and provides detailed cycle phase information based on menstrual cycle data.",
+      "description": "Ovulation Calculator estimates ovulation dates, fertile windows, and provides detailed cycle phase information based on menstrual cycle data. Automated estimate; not medical advice.",
       "category": "Lifestyle",
       "method": "GET",
       "path": "/v1/ovulationcalculator",
@@ -7977,6 +8240,155 @@
         }
       ]
     },
+    "patentclassification": {
+      "title": "Patent Classification Lookup",
+      "description": "Patent Classification Lookup explains Cooperative Patent Classification (CPC) codes: pass a section, class, subclass or group (H, H01, H01M, H01M10/613) and get its title, its parents up to the section, how many US patents use it and the codes below it. Or search subclass titles by keyword (search=battery) to find the codes for a technology.",
+      "category": "Data Lookup",
+      "method": "GET",
+      "path": "/v1/patentclassification",
+      "params": [
+        {
+          "name": "code",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "CPC section, class, subclass or group, for example H01M10/613",
+          "example": "H01M10/613"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Words to find in subclass titles, for example battery",
+          "example": "battery"
+        }
+      ]
+    },
+    "patentlookup": {
+      "title": "Patent Lookup",
+      "description": "Patent Lookup returns a US patent by number: title, abstract, grant and filing dates, application number, claim count, owner (assignee), primary CPC class and how many later patents cite it. Paid plans add inventors, every CPC classification with its title, the patents it cites and the patents that cite it. Covers 9M+ grants since 1976 (utility, design, plant, reissue), updated weekly from USPTO.",
+      "category": "Data Lookup",
+      "method": "GET",
+      "path": "/v1/patentlookup",
+      "params": [
+        {
+          "name": "patent",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "US patent number, for example 11234567, US 11,234,567 B2, D987654 or RE49000",
+          "example": "6285999"
+        }
+      ]
+    },
+    "patentportfolio": {
+      "title": "Company Patent Portfolio",
+      "description": "Company Patent Portfolio returns a company's US patents in one call: total patents, how many in the last 5 years, first and latest grant dates, its top technology areas (CPC classes) and newest patents. Paid plans add patents per year for 20 years, its top inventors and its most-cited patents. Company names are matched with legal suffixes ignored. Updated weekly from USPTO.",
+      "category": "Data Lookup",
+      "method": "GET",
+      "path": "/v1/patentportfolio",
+      "params": [
+        {
+          "name": "company",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Company name, for example Nvidia or International Business Machines",
+          "example": "Nvidia"
+        }
+      ]
+    },
+    "patentsearch": {
+      "title": "Patent Search",
+      "description": "Patent Search finds US patents granted since 1976 by keywords in the title and abstract, by owner, by inventor or by CPC classification, narrowed by grant year. Combine any of them: solid state battery patents owned by Toyota since 2020. Results come back newest first with number, title, grant date, owner and primary class, 25 per page. Updated weekly from USPTO.",
+      "category": "Data Lookup",
+      "method": "GET",
+      "path": "/v1/patentsearch",
+      "params": [
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Keywords that must all appear in the title or abstract",
+          "example": "solid state battery"
+        },
+        {
+          "name": "assignee",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Owner (company) name, for example Toyota or International Business Machines",
+          "example": "Toyota"
+        },
+        {
+          "name": "inventor",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Inventor's first and last name",
+          "example": "Jane Smith"
+        },
+        {
+          "name": "cpc",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "CPC subclass (H01M) or main group (H01M10)",
+          "example": "H01M10"
+        },
+        {
+          "name": "yearFrom",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Only patents granted in or after this year",
+          "example": 2020
+        },
+        {
+          "name": "yearTo",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Only patents granted in or before this year",
+          "example": 2026
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Results per page, 1-25 (10 when omitted)",
+          "example": 10
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number, starting at 1",
+          "example": 1
+        }
+      ]
+    },
+    "patentstatus": {
+      "title": "Patent Status",
+      "description": "Patent Status tells you whether a US patent is in force, expired or lapsed for unpaid maintenance fees, with its estimated expiration date and how it was worked out (filing date, parent applications, term adjustment), the maintenance fees paid and the next one due. Paid plans add the full fee event history. Automated estimate from USPTO data; not legal advice.",
+      "category": "Data Lookup",
+      "method": "GET",
+      "path": "/v1/patentstatus",
+      "params": [
+        {
+          "name": "patent",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "US patent number, for example 9876543, US 9,876,543 B2 or D987654",
+          "example": "6285999"
+        }
+      ]
+    },
     "pdfmerge": {
       "title": "PDF Merge",
       "description": "PDF Merge combines 2 to 10 PDFs into one file, keeping their order, and returns a download link valid for 2 days. Upload the files or send their URLs. Paid plans add a breakdown of where each source document starts and ends in the merged file.",
@@ -8117,11 +8529,28 @@
     },
     "pdftotext": {
       "title": "PDF to Text",
-      "description": "PDF to Text extracts the text layer of a PDF, uploaded or fetched from a URL, and returns it as plain text with the page, word and character counts. Paid plans add the text of each page separately and the document metadata, such as title, author and creation date.",
+      "description": "PDF to Text extracts the text layer of a PDF, uploaded or fetched from a URL, and returns it as plain text with the page, word and character counts. Scanned pages can be read with OCR on request (ocr=true). Paid plans add the text of each page separately, more OCR pages per call and the document metadata, such as title, author and creation date.",
       "category": "Documents",
       "method": "POST",
       "path": "/v1/pdftotext",
-      "params": []
+      "params": [
+        {
+          "name": "ocr",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Read pages that have no text layer (scanned pages) with OCR. Pages with a text layer keep it. 1 page per call on the Free plan, 3 on paid plans. Each OCR page is billed as one more call. Off when omitted",
+          "example": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "OCR language, one or more of en, es, fr, de, pt, it, nl, ru, ja, zh, ko, ar, hi separated by commas, such as de,fr. English when omitted; used only with ocr",
+          "example": "en"
+        }
+      ]
     },
     "periodictable": {
       "title": "Periodic Table",
@@ -8345,7 +8774,7 @@
     "planetpositions": {
       "title": "Planet Positions",
       "description": "Planet Positions locates solar system bodies for any observer coordinates on Earth. It checks if the sun, moon, or planets sit below the horizon, while paid plans add celestial coordinates and distance.",
-      "category": "Astrology",
+      "category": "Science",
       "method": "POST",
       "path": "/v1/planetpositions",
       "params": [
@@ -8835,7 +9264,7 @@
     },
     "randomidentitygenerator": {
       "title": "Random Identity Generator",
-      "description": "Random Identity Generator creates synthetic user profiles with realistic names, usernames, email addresses, phone numbers, and gender attributes. Paid plans add batch generation, birthdates, company details, and AI-generated avatars.",
+      "description": "Random Identity Generator creates fictional test profiles with realistic names, usernames, email addresses, phone numbers, and gender attributes. Paid plans add batch generation, birthdates, company details, and AI-generated avatars. For test data, demos and mock-ups only.",
       "category": "Data Generation",
       "method": "GET",
       "path": "/v1/randomidentitygenerator",
@@ -9127,7 +9556,7 @@
     },
     "reversegeocode": {
       "title": "Reverse Geocode",
-      "description": "Reverse Geocode converts latitude and longitude coordinates into US, Canada and Australia location details. Pass geographic coordinates to retrieve the corresponding city, state, postal code, country code, time zone and US county. Paid plans can add the point's geohash, plus code and degrees-minutes-seconds notation.",
+      "description": "Reverse Geocode converts latitude and longitude coordinates into location details anywhere in the world. Pass coordinates to get the city, state or region, postal code, country code and time zone, plus the US county or the second-level division elsewhere. Paid plans add the matched location's coordinates and distance, the nearest cities, and the point's geohash, plus code and degrees-minutes-seconds notation.",
       "category": "Geography",
       "method": "GET",
       "path": "/v1/reversegeocode",
@@ -9178,6 +9607,47 @@
           "required": false,
           "type": "string",
           "description": "Reversal mode"
+        }
+      ]
+    },
+    "riddles": {
+      "title": "Riddles",
+      "description": "Riddles returns a random riddle with its answer from a hand-curated collection of about 500 classic riddles, puns and word puzzles. Filter by category (animals, food, words, nature, music, places and more) and difficulty, or fetch a riddle by its id. Paid plans add the pun explanation behind the answer, the book each riddle comes from, and up to 20 riddles per call.",
+      "category": "Entertainment",
+      "method": "GET",
+      "path": "/v1/riddles",
+      "params": [
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Riddle category",
+          "example": "animals"
+        },
+        {
+          "name": "difficulty",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Riddle difficulty",
+          "example": "easy"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A riddle id from an earlier response, e.g. rdl-0042, to fetch that riddle again",
+          "example": "rdl-0042"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of different riddles to return, 1 to 20. Free plans get 1",
+          "example": 5
         }
       ]
     },
@@ -9366,7 +9836,7 @@
     },
     "sanctionscreening": {
       "title": "Sanctions Screening",
-      "description": "Sanctions Screening is an OFAC API that checks a person, company or vessel name against the US Treasury OFAC SDN and Consolidated lists, the UN Security Council Consolidated List, the EU consolidated financial sanctions list and the UK Sanctions List. It returns scored JSON matches with the list each hit came from, aliases, dates of birth, addresses and sanctions programs so you can decide whether to block or review.",
+      "description": "Sanctions Screening is an OFAC API that checks a person, company or vessel name against the US Treasury OFAC SDN and Consolidated lists, the UN Security Council Consolidated List, the EU consolidated financial sanctions list and the UK Sanctions List. It returns scored JSON matches with the list each hit came from, aliases, dates of birth, addresses and sanctions programs so you can decide whether to block or review. Automated matching, not a compliance determination.",
       "category": "Finance",
       "method": "GET",
       "path": "/v1/sanctionscreening",
@@ -9681,7 +10151,7 @@
     },
     "slotmachine": {
       "title": "Slot Machine Simulator",
-      "description": "Slot Machine Simulator generates slot machine reel spins for configurable reels, bet sizes, and spin counts. Every run outputs symbol names and emoji for each reel; paid plans add payout calculations, win tracking, and net profit statistics.",
+      "description": "Slot Machine Simulator generates slot machine reel spins for configurable reels, bet sizes, and spin counts. Every run outputs symbol names and emoji for each reel; paid plans add payout calculations, win tracking, and net profit statistics. Spins use virtual credits for game prototyping: no real money is wagered or paid out. For entertainment purposes only.",
       "category": "Games",
       "method": "GET",
       "path": "/v1/slotmachine",
@@ -10079,7 +10549,7 @@
     "sunposition": {
       "title": "Sun Position",
       "description": "Sun Position calculates the sun altitude and azimuth, plus compass bearing, for any geographic coordinates and time. Provide latitude and longitude to read sun elevation angles and daylight status; paid plans add panel aiming angles and shadow ratios.",
-      "category": "Astrology",
+      "category": "Science",
       "method": "GET",
       "path": "/v1/sunposition",
       "params": [
@@ -10893,7 +11363,7 @@
           "in": "query",
           "required": false,
           "type": "boolean",
-          "description": "Include adult/spicy prompts",
+          "description": "Include mature (18+) prompts",
           "example": false
         }
       ]
@@ -11486,6 +11956,31 @@
           "required": true,
           "type": "string",
           "description": "Target naming convention"
+        }
+      ]
+    },
+    "vatnumbervalidator": {
+      "title": "VAT Number Validator",
+      "description": "VAT Number Validator checks the format and check digits of a VAT number from any EU member state, the UK, Northern Ireland (XI), Switzerland or Norway, using each tax authority's published algorithm. It returns whether the number is well formed, the country and a pass or fail for each check. It does not check registration: a number can pass and still not be registered. Paid plans add the number type, the correct check digits and EU and VIES flags.",
+      "category": "Data Validation",
+      "method": "GET",
+      "path": "/v1/vatnumbervalidator",
+      "params": [
+        {
+          "name": "vat",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The VAT number with its country prefix, such as DE136695976 or CHE-116.281.710 MWST. Spaces, dots, dashes and lower case are accepted",
+          "example": "IE6388047V"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Two-letter country prefix to use when the number has none, such as DE, EL or GR, XI, CH or NO. Ignored when the number carries its own prefix, except that a mismatch is reported",
+          "example": "DE"
         }
       ]
     },
@@ -12118,7 +12613,7 @@
     },
     "wordopposite": {
       "title": "Word Opposites",
-      "description": "Word Opposites looks up direct antonyms for any single input term. Pass an English word to receive an array of contrasting and opposing words.",
+      "description": "Word Opposites looks up the opposites of any English word across all of its meanings, from Open English WordNet. Pass a word to receive an array of contrasting and opposing words, most direct first.",
       "category": "Text Processing",
       "method": "GET",
       "path": "/v1/wordopposite",
@@ -12426,7 +12921,7 @@
     },
     "zipcodes": {
       "title": "Zip Codes Lookup",
-      "description": "Zip Codes Lookup finds all postal codes within a US city or resolves a five-digit ZIP code to its city and state. Every ZIP also returns its primary county. Paid plans add the county and state FIPS codes, every county a ZIP crosses with its land share, the IANA time zone, geographic coordinates and the distance from the ZIP to a second ZIP.",
+      "description": "Zip Codes Lookup finds all postal codes within a city or resolves a code to its city and state, in the US by default and in about 120 more countries with the country parameter. Every US ZIP returns its primary county. Paid plans add the county and state FIPS codes, every county a ZIP crosses, the time zone, coordinates and the distance to a second code.",
       "category": "Geography",
       "method": "GET",
       "path": "/v1/zipcodes",
@@ -12436,15 +12931,23 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The US ZIP code to look up. ZIP+4 (64082-1234) and ZIPs that lost their leading zero in a spreadsheet (2134 for 02134) are accepted",
+          "description": "The ZIP or postal code to look up. US: ZIP+4 (64082-1234) and ZIPs that lost their leading zero in a spreadsheet (2134 for 02134) are accepted. Elsewhere, spaces and hyphens are optional (SW1A 1AA or SW1A1AA)",
           "example": "64082"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Two-letter ISO country code for a postal code outside the US (GB, FR, DE, IN, JP...). Leave it out, or pass US, for the US ZIP lookup",
+          "example": "GB"
         },
         {
           "name": "distanceTo",
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "A second US ZIP code; adds a distance object with the straight-line distance between the two ZIP centroids",
+          "description": "A second ZIP or postal code in the same country; adds a distance object with the straight-line distance between the two centroids",
           "example": "64106"
         }
       ]
