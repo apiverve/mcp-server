@@ -1,7 +1,7 @@
 {
   "apiBase": "https://api.apiverve.com",
-  "version": "1.1.6",
-  "generatedAt": 1796067953329,
+  "version": "1.1.7",
+  "generatedAt": 1796674716422,
   "apis": {
     "acronymexpander": {
       "title": "Acronym Expander",
@@ -57,7 +57,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The keyword to spell out, letters A-Z only (3-15 letters recommended, max 100)",
+          "description": "The keyword or phrase to spell out, letters A-Z (3-15 letters recommended, max 100); spaces, hyphens and apostrophes between words are dropped, so love you spells LOVEYOU",
           "example": "HAPPY"
         },
         {
@@ -527,7 +527,7 @@
     },
     "babynamegenerator": {
       "title": "Baby Name Generator",
-      "description": "Baby Name Generator suggests first and middle name combinations for boys and girls based on a selected gender. Paid plans can request multiple names at once and include child avatar images.",
+      "description": "Baby Name Generator suggests first and middle name combinations for boys, girls or unisex names, drawn from the names US parents chose over the last decade. Paid plans can request multiple names at once and include child avatar images.",
       "category": "Data Generation",
       "method": "GET",
       "path": "/v1/babynamegenerator",
@@ -537,7 +537,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The gender for the generated names",
+          "description": "The gender for the generated names: male, female or unisex. boy, m, girl and f are accepted too",
           "example": "male"
         },
         {
@@ -587,7 +587,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE)",
+          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE). A cashtag ($AAPL), exchange prefix (NASDAQ:AAPL) or .US suffix (AAPL.US) is accepted.",
           "example": "AAPL"
         },
         {
@@ -752,9 +752,9 @@
         {
           "name": "type",
           "in": "body",
-          "required": true,
+          "required": false,
           "type": "string",
-          "description": "The type of barcode you want to generate"
+          "description": "The type of barcode you want to generate. Defaults to code128, which encodes any text; hyphenated and spaced names such as EAN-13, UPC-A and Code 128 are accepted"
         },
         {
           "name": "lineColor",
@@ -1239,7 +1239,7 @@
           "in": "body",
           "required": true,
           "type": "string",
-          "description": "The CAA record string to parse. A full record set, such as dig output with one record per line, is accepted; the top-level fields describe the first record and records/policy cover all of them"
+          "description": "The CAA record string to parse. A full record set, such as dig output with one record per line, is accepted, as are zone-file lines whose owner is @ or left out (CAA 0 issue ...); the top-level fields describe the first record and records/policy cover all of them"
         }
       ]
     },
@@ -1560,7 +1560,7 @@
     },
     "cardvalidator": {
       "title": "Card Validator",
-      "description": "Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, flags known processor test cards, and returns a composite risk score.",
+      "description": "Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, checks an optional expiry date, flags known processor test cards, and returns a composite risk score. Paid plans add the issuing bank, issuing country, debit or credit, and prepaid, commercial and card-level flags.",
       "category": "Data Validation",
       "method": "GET",
       "path": "/v1/cardvalidator",
@@ -1572,6 +1572,14 @@
           "type": "string",
           "description": "The card number to validate, up to 19 digits; spaces or dashes between digit groups are accepted",
           "example": "4900264223817524"
+        },
+        {
+          "name": "expiry",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Optional card expiry date as MM/YY or MM/YYYY (e.g. 12/2030). When given, expiryValid and expired report on it. Never send the CVV",
+          "example": "12/2030"
         }
       ]
     },
@@ -1628,7 +1636,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE)",
+          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE). A cashtag ($AAPL), exchange prefix (NASDAQ:AAPL) or .US suffix (AAPL.US) is accepted.",
           "example": "AAPL"
         },
         {
@@ -1661,6 +1669,14 @@
           "type": "string",
           "description": "Breed name, alternate name or partial name, e.g. maine coon, sphynx or rex. Use name or at least one filter",
           "example": "maine coon"
+        },
+        {
+          "name": "breed",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Another spelling of name, as Dog Breeds uses it; ignored when name is given",
+          "example": "siamese"
         },
         {
           "name": "origin",
@@ -1739,7 +1755,7 @@
           "in": "body",
           "required": true,
           "type": "string",
-          "description": "Array of datasets with 'name' and 'values'"
+          "description": "Array of datasets with 'name' and 'values' (Chart.js 'label' and 'data' are accepted too)"
         },
         {
           "name": "title",
@@ -1790,7 +1806,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "Chess move in SAN (Nf3, exd5, O-O, e8=Q) or long algebraic (Ng1-f3, e2-e4); move numbers and !? annotations are ignored",
+          "description": "Chess move in SAN (Nf3, exd5, O-O, e8=Q), long algebraic (Ng1-f3, e2-e4) or UCI (g1f3, e7e8q); move numbers and !? annotations are ignored",
           "example": "Nf3"
         }
       ]
@@ -2301,7 +2317,7 @@
     },
     "countryborders": {
       "title": "Country Borders",
-      "description": "Country Borders identifies adjacent nations by two-letter ISO country code. It returns the list of bordering countries along with region, subregion, and landlocked status.",
+      "description": "Country Borders identifies adjacent nations by ISO country code (two- or three-letter) or English country name. It returns the list of bordering countries along with region, subregion, and landlocked status.",
       "category": "Geography",
       "method": "GET",
       "path": "/v1/countryborders",
@@ -2311,14 +2327,14 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The Country 2 Letter ISO code (e.g., CA)",
+          "description": "The country: a two-letter ISO code (e.g., CA), a three-letter code (CAN), UK, or an English name (Canada)",
           "example": "CA"
         }
       ]
     },
     "countryboundaries": {
       "title": "Country Boundaries",
-      "description": "Country Boundaries retrieves GeoJSON border outlines for any country by its two-letter ISO code. Each response includes the country name, geometry type, and boundary coordinate pairs ready for mapping layers.",
+      "description": "Country Boundaries retrieves GeoJSON border outlines for any country by its ISO code (two- or three-letter) or English name. Each response includes the country name, geometry type, and boundary coordinate pairs ready for mapping layers.",
       "category": "Geography",
       "method": "GET",
       "path": "/v1/countryboundaries",
@@ -2328,7 +2344,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The Country 2 Letter ISO code (e.g., CA)",
+          "description": "The country: a two-letter ISO code (e.g., CA), a three-letter code (CAN), UK, or an English name (Canada)",
           "example": "CA"
         },
         {
@@ -2376,7 +2392,7 @@
     },
     "countrylanguages": {
       "title": "Country Languages",
-      "description": "Country Languages lists official and commonly spoken languages for any country using its two-letter ISO code. It returns the common country name, formal official name, an array of recognized languages, and the total language count.",
+      "description": "Country Languages lists the official languages of any country by its ISO code or English name. It returns the common country name, formal official name, an array of official languages with their ISO 639-3 codes, and the total language count.",
       "category": "Geography",
       "method": "GET",
       "path": "/v1/countrylanguages",
@@ -2386,7 +2402,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The Country 2 letter ISO code for which you want to get languages for data (e.g., ZW)",
+          "description": "The country: a 2-letter ISO code (e.g., ZW), a 3-letter code, UK, or an English name (Zimbabwe)",
           "example": "ZW"
         }
       ]
@@ -2451,7 +2467,7 @@
     },
     "cpiinflation": {
       "title": "CPI Inflation",
-      "description": "CPI Inflation provides monthly Consumer Price Index data broken down by category including food, housing, transportation, medical care, and more. Includes year-over-year and month-over-month inflation rates for each category, with three-month changes on paid plans.",
+      "description": "CPI Inflation provides monthly Consumer Price Index data broken down by category including core CPI (all items less food and energy), food, housing, shelter, rent, energy, transportation, medical care, and more. Includes year-over-year and month-over-month inflation rates for each category, with three-month changes on paid plans.",
       "category": "Finance",
       "method": "GET",
       "path": "/v1/cpiinflation",
@@ -2469,7 +2485,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Optional category filter: all, food, housing, apparel, transportation, medical, recreation, education, gasoline, electricity. category=all also returns the figures under categories.all, which every plan can read",
+          "description": "Optional category filter: all, core (all items less food and energy), food, foodHome, foodAway, housing, shelter, rent, energy, gasoline, electricity, apparel, transportation, medical, recreation, education. category=all also returns the figures under categories.all, which every plan can read",
           "example": "food"
         }
       ]
@@ -3099,7 +3115,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "Stock ticker symbol (e.g. AAPL, MSFT, KO)",
+          "description": "Stock ticker symbol (e.g. AAPL, MSFT, KO). A cashtag ($AAPL), exchange prefix (NASDAQ:AAPL) or .US suffix (AAPL.US) is accepted.",
           "example": "AAPL"
         },
         {
@@ -3240,7 +3256,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "The DNS record type to check",
+          "description": "The DNS record type to check. SOA answers include the zone serial, the usual way to confirm a zone change has spread",
           "example": "A"
         }
       ]
@@ -3349,7 +3365,7 @@
     },
     "dtclookup": {
       "title": "DTC Lookup",
-      "description": "DTC Lookup explains OBD-II diagnostic trouble codes such as P0301 or U0100. It returns the code's system and standard title, which warning light it turns on, and on paid plans the full description, likely causes ranked by likelihood, symptoms, repair difficulty, estimated cost and labor hours, and related codes. Carmaker codes cover 41 makes, among them Toyota, Hyundai, Honda, Peugeot and Land Rover, plus VW Group 5-digit VCDS codes such as 00532 and Tesla alert ids.",
+      "description": "DTC Lookup explains OBD-II diagnostic trouble codes such as P0301 or U0100. It returns the code's system and standard title, which warning light it turns on, and on paid plans the full description, likely causes ranked by likelihood, symptoms, repair difficulty, estimated cost and labor hours, and related codes. Carmaker codes cover 73 car, truck, bus and motorcycle makes, plus VW 5-digit VCDS codes (00532), BMW hex codes (2A82), Tesla alerts and J1939 truck faults (SPN 110 FMI 0).",
       "category": "Transportation",
       "method": "GET",
       "path": "/v1/dtclookup",
@@ -3359,7 +3375,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The OBD-II trouble code: P, B, C or U followed by four characters, for example P0301, U0100 or P2BAC. A VAG (VW, Audi, SEAT, Skoda, Cupra) 5-digit code is also accepted, for example 00532, or 16684 for P0300, and so is a Tesla alert id such as BMS_a001. A 2-digit UDS failure type may follow the code, for example P0420-13",
+          "description": "The OBD-II trouble code: P, B, C or U followed by four characters, for example P0301, U0100 or P2BAC. A VAG (VW, Audi, SEAT, Skoda, Cupra) 5-digit code is also accepted, for example 00532, or 16684 for P0300, and so are a BMW hex fault code such as 2A82 or 480A14 (with make=BMW, MINI or Rolls-Royce) a Porsche control-unit code such as 00C102 (with make=Porsche), a Mercedes-Benz truck code such as 4642 (with make=Mercedes-Benz Trucks), a Tesla alert id such as BMS_a001, a Renault DF number such as DF001 (with make=Renault), a PSA hex code such as 7150 (with make=Peugeot, Citroën or DS), a truck or bus code in its maker's format such as 03813 (MAN), 0111 (Iveco), EMS 53 (Scania), MID 128 PID 84 (Volvo or Renault Trucks) or BS 1234 (Daimler Buses), a motorcycle service code such as 1-1 (Honda Motorcycles) or C11 (Suzuki Motorcycles), and a J1939 fault as SPN 110 FMI 0, 110-0, 110/0 or SPN 110. A 2-digit UDS failure type may follow the code, for example P0420-13",
           "example": "P0301"
         },
         {
@@ -3367,7 +3383,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "The vehicle make, for carmaker-specific codes, for example Ford, Chevrolet, Toyota, Hyundai, Peugeot or Land Rover. Brands that share a code list answer from it, so Audi, SEAT and Skoda use the Volkswagen list , Lexus uses Toyota's, Kia uses Hyundai's and Citroën and DS use Peugeot's",
+          "description": "The vehicle make, for carmaker-specific codes, for example Ford, Chevrolet, Toyota, Hyundai, BYD, Porsche, Peugeot or Land Rover. Brands that share a code list answer from it, so Audi, SEAT and Skoda use the Volkswagen list , Lexus uses Toyota's, Kia uses Hyundai's , Citroën and DS use Peugeot's, MINI and Rolls-Royce use BMW's, Dacia uses Renault's, Lynk & Co uses Geely's, Roewe and Maxus use MG's, Lancia uses Fiat's, Vauxhall is Opel, and Renault Trucks and Volvo Trucks share theirs. Trucks, buses and motorcycles have their own makes, for example MAN, Scania, Volvo Trucks, Daimler Buses (or Setra), Honda Motorcycles and Yamaha. Required for BMW hex codes, Porsche control-unit codes, Mercedes-Benz truck codes, Renault DF numbers, PSA hex codes and the truck, bus and motorcycle formats",
           "example": "Ford"
         },
         {
@@ -3520,7 +3536,7 @@
     },
     "emailvalidator": {
       "title": "Email Validator",
-      "description": "Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, flags disposable, role and free-provider addresses, and returns a normalized address for spotting duplicates. Paid plans add a risk score, typo correction, the mail provider and what a role mailbox is for (support, billing, noreply and so on).",
+      "description": "Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, and flags disposable, role and free-provider addresses. Paid plans add a risk score, typo correction, the mail provider, role purpose, DMARC and SPF policies, a random-username flag, and domain age with domainAge=true.",
       "category": "Data Validation",
       "method": "GET",
       "path": "/v1/emailvalidator",
@@ -3532,6 +3548,14 @@
           "type": "string",
           "description": "The email address to validate (e.g., support@myspace.com)",
           "example": "support@myspace.com"
+        },
+        {
+          "name": "domainAge",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Set to true to add domainAgeDays and domainCreated from the domain's registry record (adds a registry lookup to the call)",
+          "example": true
         }
       ]
     },
@@ -3898,7 +3922,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Planet name, e.g. Kepler-22 b or Proxima Cen b; spacing, case and hyphens are ignored. A host star name lists its planets",
+          "description": "Planet name, e.g. Kepler-22 b, Proxima Cen b or Proxima Centauri b; spacing, case and hyphens are ignored, and spelled-out constellation and Greek letter names (51 Pegasi b, Epsilon Eridani b) are read as the archive's abbreviations. A host star name lists its planets",
           "example": "Kepler-22 b"
         },
         {
@@ -3930,7 +3954,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Planet type filter: terrestrial, super-earth, neptune-like or gas giant",
+          "description": "Planet type filter: terrestrial, super-earth, neptune-like, gas giant, or hot jupiter (a gas giant with an orbit under 10 days)",
           "example": "super-earth"
         },
         {
@@ -4127,7 +4151,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE)",
+          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE). A cashtag ($AAPL), exchange prefix (NASDAQ:AAPL) or .US suffix (AAPL.US) is accepted.",
           "example": "AAPL"
         },
         {
@@ -4217,7 +4241,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Character race: Human, Elf, Dwarf, Halfling, Orc, Gnome, Tiefling, Dragonborn, Half-Elf, Goblin",
+          "description": "Character race: Human, Elf, Dwarf, Halfling, Orc, Gnome, Tiefling, Dragonborn, Half-Elf, Half-Orc, Goblin",
           "example": "elf"
         },
         {
@@ -4291,7 +4315,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "ISO 2 or 3-letter country code (e.g., US, USA, GB, GBR). UK and EL are accepted for GB and GR",
+          "description": "ISO 2 or 3-letter country code (e.g., US, USA, GB, GBR) or the English country name (e.g., Germany). UK and EL are accepted for GB and GR",
           "example": "US"
         },
         {
@@ -4314,7 +4338,7 @@
     },
     "genderdetector": {
       "title": "Gender Detector",
-      "description": "Gender Detector is a gender prediction API that estimates the likely gender of a person from their name. Pass a first name and get back the predicted gender as JSON, ready for salutations, profile defaults, or audience analysis.",
+      "description": "Gender Detector is a gender prediction API that estimates the likely gender of a person from their name. Pass a first name, and optionally a two-letter country code for the answer people in that country would give (Andrea is male in Italy), and get back the predicted gender as JSON, ready for salutations, profile defaults, or audience analysis.",
       "category": "Data Lookup",
       "method": "GET",
       "path": "/v1/genderdetector",
@@ -4332,7 +4356,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "The country code for the name (e.g., US). Recorded and echoed back in the response, but detection does not yet vary by country - the same name returns the same gender whichever code you pass",
+          "description": "Optional ISO 3166-1 alpha-2 country code (e.g., IT). When sent, the name is first looked up in that country's list from the WIPO World Gender-Name Dictionary 2.0, so Andrea returns male for IT. Names missing from that country's list, or no code at all, use the global prediction. UK is read as GB",
           "example": "US"
         }
       ]
@@ -4545,7 +4569,7 @@
     },
     "hashgenerator": {
       "title": "Hash Generator",
-      "description": "Hash Generator computes cryptographic hashes for any text string across algorithms such as MD5, SHA-256, SHA-512, and BLAKE2. It outputs digests for single or multiple algorithms in one request.",
+      "description": "Hash Generator computes cryptographic hashes for any text string across algorithms such as MD5, SHA-256, SHA-512, SHA3 and BLAKE2. It outputs digests for single or multiple algorithms in one request, by GET or, for long text, as a POST JSON body.",
       "category": "Security",
       "method": "GET",
       "path": "/v1/hashgenerator",
@@ -4563,7 +4587,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Comma-separated list of algorithms or 'all'",
+          "description": "Comma-separated list of algorithms, or 'all' for md5, sha1, sha256, sha384, sha512, blake2b512 and blake2s256. sha224, sha3-256, sha3-512 and ripemd160 are returned only when named. Hyphenated spellings such as SHA-256 and RIPEMD-160 are accepted",
           "example": "sha256,md5"
         }
       ]
@@ -4904,7 +4928,7 @@
           "in": "body",
           "required": false,
           "type": "string",
-          "description": "auto (default): the main article, or all text when no article is found; article: the main article only; full: all visible text minus navigation, sidebars and banners, for emails, homepages and other non-article HTML"
+          "description": "auto (default): the main article, or all visible text when no article is found or the document is an email or short table-layout page that article extraction would mostly drop; article: the main article only; full: all visible text minus navigation, sidebars and banners, for emails, homepages and other non-article HTML"
         }
       ]
     },
@@ -5020,7 +5044,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Maximum width in pixels (maintains aspect ratio)",
+          "description": "Maximum width in pixels (maintains aspect ratio). Raster images are only shrunk; SVG input is rendered sharp at up to this size",
           "example": 1920
         },
         {
@@ -5028,7 +5052,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Maximum height in pixels (maintains aspect ratio)",
+          "description": "Maximum height in pixels (maintains aspect ratio). Raster images are only shrunk; SVG input is rendered sharp at up to this size",
           "example": 1080
         }
       ]
@@ -5134,7 +5158,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE)",
+          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE). A cashtag ($AAPL), exchange prefix (NASDAQ:AAPL) or .US suffix (AAPL.US) is accepted.",
           "example": "AAPL"
         },
         {
@@ -5181,7 +5205,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Two-letter US state code (or DC) to add that state's income tax brackets, standard deduction and personal exemption. States with no wage income tax return hasIncomeTax false. State tables start at 2023; a later year not yet published uses the latest edition.",
+          "description": "Two-letter US state code (or DC), or the full state name (New York), to add that state's income tax brackets, standard deduction and personal exemption. States with no wage income tax return hasIncomeTax false. State tables start at 2023; a later year not yet published uses the latest edition.",
           "example": "CA"
         }
       ]
@@ -5296,7 +5320,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "ISO 2-letter or 3-letter country code (e.g., US, USA, GB, JP, DE, BR). UK is accepted for GB",
+          "description": "ISO 2-letter or 3-letter country code (e.g., US, USA, GB, JP, DE, BR) or the English country name (e.g., Germany). UK is accepted for GB",
           "example": "US"
         },
         {
@@ -5359,7 +5383,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE)",
+          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE). A cashtag ($AAPL), exchange prefix (NASDAQ:AAPL) or .US suffix (AAPL.US) is accepted.",
           "example": "AAPL"
         },
         {
@@ -5521,7 +5545,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Optional month in YYYY-MM format for a historical lookup. Omit for the current rate.",
+          "description": "Optional month in YYYY-MM format for a historical lookup; a full date (YYYY-MM-DD) looks up its month and is echoed as requestedDate. Omit for the current rate.",
           "example": "2024-06"
         },
         {
@@ -5680,7 +5704,7 @@
           "in": "body",
           "required": false,
           "type": "string",
-          "description": "The due date for the invoice (YYYY-MM-DD format)"
+          "description": "The due date for the invoice (YYYY-MM-DD format). When omitted it is the invoice date plus N days for Net N payment terms, otherwise the invoice date"
         },
         {
           "name": "discount",
@@ -5722,7 +5746,7 @@
           "in": "body",
           "required": true,
           "type": "string",
-          "description": "The items being invoiced, one object per line: qty, description, unit_price"
+          "description": "The items being invoiced, one object per line: qty, description, unit_price (quantity and price are accepted as aliases)"
         }
       ]
     },
@@ -5806,7 +5830,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The company's career board name, usually the company name in lowercase, for example airbnb, stripe or palantir. Required unless url is given.",
+          "description": "The company's career board name, usually the company name in lowercase, for example airbnb, stripe or palantir. A display name with spaces or punctuation is tried as the joined and the hyphenated name. Required unless url is given.",
           "example": "airbnb"
         },
         {
@@ -6713,6 +6737,13 @@
           "description": "Image height in pixels"
         },
         {
+          "name": "fullPage",
+          "in": "body",
+          "required": false,
+          "type": "boolean",
+          "description": "Grow the image to the full height of the rendered markdown instead of cropping at the viewport height, so a long README comes back complete (default: false)"
+        },
+        {
           "name": "format",
           "in": "body",
           "required": false,
@@ -6916,7 +6947,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "Source timezone: an IANA name (America/New_York), a North American abbreviation (EST, EDT, PST, PDT and so on, always DST-aware) or a UTC/GMT offset such as UTC+05:30",
+          "description": "Source timezone: an IANA name (America/New_York), a common abbreviation (EST, PDT, BST, CET, CEST, IST, JST, KST, SGT, HKT, AEST, AEDT, NZST and others, always DST-aware) or a UTC/GMT offset such as UTC+05:30",
           "example": "America/New_York"
         },
         {
@@ -7056,7 +7087,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "2-letter state code (e.g., CA, NY)",
+          "description": "2-letter state code (e.g., CA, NY) or the full state name (e.g., Montana)",
           "example": "CA"
         },
         {
@@ -7499,7 +7530,7 @@
           "in": "body",
           "required": false,
           "type": "string",
-          "description": "Hash variant: 32 (MurmurHash3_x86_32), 128 (MurmurHash3_x86_128) or 128x64 (MurmurHash3_x64_128, the 128-bit hash Python mmh3, Guava and Cassandra use)"
+          "description": "Hash variant: 32 (MurmurHash3_x86_32), 128 (MurmurHash3_x86_128) or 128x64 (MurmurHash3_x64_128, the 128-bit hash Python mmh3, Guava and Cassandra use). The reference names x86_32, x86_128 and x64_128 are accepted too"
         }
       ]
     },
@@ -7772,6 +7803,14 @@
           "type": "integer",
           "description": "The year of the Nobel Prize to get information about",
           "example": 1921
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum number of laureates to return, 1 to 50. Defaults to 10, or to the whole year when year is given",
+          "example": 25
         }
       ]
     },
@@ -7968,7 +8007,7 @@
     },
     "palindromechecker": {
       "title": "Palindrome Checker",
-      "description": "Palindrome Checker tests whether a string reads the same forwards and backwards, with options to ignore casing, spacing, and punctuation. It returns the boolean verdict, the normalized text, the reversed comparison string, and the length of the longest palindromic sequence.",
+      "description": "Palindrome Checker tests whether a string reads the same forwards and backwards, with options to ignore casing, accents, spacing, and punctuation. It returns the boolean verdict, the normalized text, the reversed comparison string, and the length of the longest palindromic sequence.",
       "category": "Text Processing",
       "method": "GET",
       "path": "/v1/palindromechecker",
@@ -8003,6 +8042,14 @@
           "required": false,
           "type": "boolean",
           "description": "Ignore punctuation when checking (default: true)",
+          "example": true
+        },
+        {
+          "name": "ignoreaccents",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Ignore accents and other diacritics, so é matches e (default: same as ignorecase)",
           "example": true
         }
       ]
@@ -8242,7 +8289,7 @@
     },
     "patentclassification": {
       "title": "Patent Classification Lookup",
-      "description": "Patent Classification Lookup explains Cooperative Patent Classification (CPC) codes: pass a section, class, subclass or group (H, H01, H01M, H01M10/613) and get its title, its parents up to the section, how many US patents use it and the codes below it. Or search subclass titles by keyword (search=battery) to find the codes for a technology.",
+      "description": "Patent Classification Lookup explains Cooperative Patent Classification (CPC) codes: pass a section, class, subclass or group (H, H01, H01M, H01M10/613) and get its title, its parents up to the section, how many US patents use it and the codes below it. Or search subclass and main-group titles by keyword (search=battery, search=machine learning) to find the codes for a technology.",
       "category": "Data Lookup",
       "method": "GET",
       "path": "/v1/patentclassification",
@@ -8260,7 +8307,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Words to find in subclass titles, for example battery",
+          "description": "Words to find in subclass and main-group titles, for example battery or machine learning",
           "example": "battery"
         }
       ]
@@ -8581,7 +8628,7 @@
           "in": "query",
           "required": true,
           "type": "integer",
-          "description": "Total number of items",
+          "description": "Total number of items, up to 1,000,000",
           "example": 10
         },
         {
@@ -8589,7 +8636,7 @@
           "in": "query",
           "required": true,
           "type": "integer",
-          "description": "Number of items to choose (must be <= n)",
+          "description": "Number of items to choose (must be <= n), up to 1,000",
           "example": 3
         }
       ]
@@ -8874,7 +8921,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "ISO 2 or 3-letter country code (e.g., US, USA, GB, GBR). UK is accepted for GB",
+          "description": "ISO 2 or 3-letter country code (e.g., US, USA, GB, GBR) or the English country name (e.g., Germany). UK is accepted for GB",
           "example": "US"
         },
         {
@@ -8960,7 +9007,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "Unicode label, domain, email address or URL to encode; only the domain of an email or the host of a URL is converted (max 1000 characters)",
+          "description": "Unicode label, domain, host:port, email address or URL to encode; only the domain of an email or the host of a URL or host:port is converted. Emoji and other characters outside the Basic Multilingual Plane encode as IDNA expects (🍕.ws gives xn--vi8h.ws) (max 1000 characters)",
           "example": "münchen.de"
         },
         {
@@ -9053,7 +9100,7 @@
           "in": "body",
           "required": false,
           "type": "string",
-          "description": "Output format. Vector formats (svg, webp) are premium."
+          "description": "Output format. Vector formats (svg, webp) are premium. jpg is accepted as jpeg."
         },
         {
           "name": "size",
@@ -9074,14 +9121,14 @@
           "in": "body",
           "required": false,
           "type": "string",
-          "description": "Foreground color as hex code (e.g., #000000)"
+          "description": "Foreground color as a hex code (e.g., #000000, # optional) or a CSS color name such as black"
         },
         {
           "name": "backgroundColor",
           "in": "body",
           "required": false,
           "type": "string",
-          "description": "Background color as hex code (e.g., #ffffff)"
+          "description": "Background color as a hex code (e.g., #ffffff, # optional), a CSS color name, or transparent"
         },
         {
           "name": "dotStyle",
@@ -9355,7 +9402,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "ISO country code for localised names, phone numbers and addresses (e.g. DE, JP, BR). Defaults to US"
+          "description": "ISO country code for localised names, phone numbers and addresses (e.g. DE, JP, BR, PH). Defaults to US"
         },
         {
           "name": "seed",
@@ -9442,7 +9489,7 @@
           "in": "body",
           "required": true,
           "type": "string",
-          "description": "The regular expression pattern to test. Maximum 500 characters"
+          "description": "The regular expression pattern to test. A JavaScript literal such as /ab+c/gi is unwrapped and its flags applied. Maximum 500 characters"
         },
         {
           "name": "text",
@@ -9821,7 +9868,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Valid US 5-digit ZIP code (required unless state is given). ZIP+4 (64082-1234) is accepted and priced at its 5-digit ZIP. If both zip and state are given, zip wins and state is ignored",
+          "description": "Valid US 5-digit ZIP code (required unless state is given). ZIP+4 (64082-1234) is accepted and priced at its 5-digit ZIP, and a ZIP that lost its leading zero (2108) is read as 02108. If both zip and state are given, zip wins and state is ignored",
           "example": "90210"
         },
         {
@@ -9829,7 +9876,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "2-letter US state code (e.g., CA, NY, TX); used when zip is not given, state rate only",
+          "description": "2-letter US state code (e.g., CA, NY, TX) or the full state name (e.g., New York); used when zip is not given, state rate only",
           "example": "CA"
         }
       ]
@@ -9937,7 +9984,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE)",
+          "description": "Stock ticker symbol (e.g. AAPL, MSFT, ADBE). A cashtag ($AAPL), exchange prefix (NASDAQ:AAPL) or .US suffix (AAPL.US) is accepted.",
           "example": "AAPL"
         },
         {
@@ -10184,7 +10231,7 @@
     },
     "slugify": {
       "title": "Slugify",
-      "description": "Slugify converts text into clean, URL-friendly slugs with custom separators and optional lowercase formatting. Pass any raw string to get back the original text and its normalized slug with accents stripped and spaces replaced.",
+      "description": "Slugify converts text into clean, URL-friendly slugs with custom separators and optional lowercase formatting. Pass any raw string to get back the original text and its normalized slug with accents stripped, Cyrillic and Greek transliterated to Latin (Ukrainian by its official national scheme, so Київ becomes kyiv), and spaces replaced.",
       "category": "Text Processing",
       "method": "POST",
       "path": "/v1/slugify",
@@ -10209,6 +10256,13 @@
           "required": false,
           "type": "boolean",
           "description": "Convert to lowercase (default: true)"
+        },
+        {
+          "name": "lang",
+          "in": "body",
+          "required": false,
+          "type": "string",
+          "description": "Language of Cyrillic text: uk applies the Ukrainian national transliteration (Щастя -> shchastia), ru keeps the Russian-style scheme. When left out, Ukrainian is detected from the letters і, ї, є and ґ"
         }
       ]
     },
@@ -10334,7 +10388,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The domain to validate the SPF record for",
+          "description": "The domain to validate the SPF record for. Any DNS name works, including SPF include targets with an underscore label such as _spf.google.com",
           "example": "myspace.com"
         }
       ]
@@ -10681,7 +10735,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Maximum width in pixels (maintains aspect ratio)",
+          "description": "Maximum width in pixels (maintains aspect ratio). The SVG is rendered sharp at up to this size, so it also enlarges a small logo or icon",
           "example": 1920
         },
         {
@@ -10689,7 +10743,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Maximum height in pixels (maintains aspect ratio)",
+          "description": "Maximum height in pixels (maintains aspect ratio). The SVG is rendered sharp at up to this size, so it also enlarges a small logo or icon",
           "example": 1080
         }
       ]
@@ -11199,7 +11253,7 @@
           "in": "body",
           "required": true,
           "type": "string",
-          "description": "Base32-encoded shared secret"
+          "description": "Base32-encoded shared secret, or a whole otpauth://totp/ URI (its secret, digits, period and algorithm are used unless sent separately)"
         },
         {
           "name": "digits",
@@ -11283,14 +11337,14 @@
           "in": "body",
           "required": true,
           "type": "string",
-          "description": "The language code to translate the text to (e.g., fr, es, de)"
+          "description": "The language code to translate the text to (e.g., fr, es, de); an English language name such as spanish is also accepted"
         },
         {
           "name": "source",
           "in": "body",
           "required": false,
           "type": "string",
-          "description": "The language code of the text to translate (e.g., en). If left blank, language will be auto-detected"
+          "description": "The language code of the text to translate (e.g., en), or an English language name. If left blank, language will be auto-detected"
         },
         {
           "name": "format",
@@ -11303,7 +11357,7 @@
     },
     "treasuryyields": {
       "title": "Treasury Yields",
-      "description": "Treasury Yields provides current and historical US Treasury constant-maturity market yields across the full curve (1-month through 30-year), plus TIPS real yields. Every plan gets today's full nominal curve. Paid plans add history back to 2010, TIPS real yields, day-over-day changes, curve spreads, inversion flags, the curve's shape and breakeven inflation.",
+      "description": "Treasury Yields provides current and historical US Treasury constant-maturity market yields across the full curve (1-month through 30-year), plus TIPS real yields. Every plan gets today's full nominal curve. Paid plans add history back to 1990 (any trading day, or a month's closing curve), TIPS real yields, day-over-day changes, curve spreads, inversion flags, the curve's shape and breakeven inflation.",
       "category": "Finance",
       "method": "GET",
       "path": "/v1/treasuryyields",
@@ -11313,7 +11367,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Optional month in YYYY-MM format, back to 2010-01; returns that month's closing curve. Omit for the latest daily curve.",
+          "description": "Optional date. YYYY-MM (back to 1990-01) returns that month's closing curve; YYYY-MM-DD returns that trading day's curve, or the nearest trading day before it, with requestedDate echoing the ask. Omit for the latest daily curve.",
           "example": "2025-06"
         },
         {
@@ -11321,7 +11375,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Optional filter for a single point. Legacy security types: bills, notes, bonds, tips, frn. Or a maturity: 1mo, 3mo, 6mo, 1yr, 2yr, 3yr, 5yr, 7yr, 10yr, 20yr, 30yr. tips and frn are paid-plan values; on the free plan they return a null rate with a note",
+          "description": "Optional filter for a single point. Legacy security types: bills, notes, bonds, tips, frn. Or a maturity: 1mo, 3mo, 6mo, 1yr, 2yr, 3yr, 5yr, 7yr, 10yr, 20yr, 30yr (10Y, 10-year and 3M style spellings are accepted). tips and frn are paid-plan values; on the free plan they return a null rate with a note",
           "example": "10yr"
         }
       ]
@@ -11338,7 +11392,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "The category of the trivia question",
+          "description": "The category of the trivia question. Short names are accepted too: science or technology (science-technology), religion, tv, kids, games",
           "example": "general"
         }
       ]
@@ -11387,7 +11441,7 @@
     },
     "ulidgenerator": {
       "title": "ULID Generator",
-      "description": "ULID Generator creates Universally Unique Lexicographically Sortable Identifiers that order records chronologically. Pass an optional batch count and millisecond timestamp to produce 26-character collision-resistant unique IDs with format details.",
+      "description": "ULID Generator creates Universally Unique Lexicographically Sortable Identifiers that order records chronologically. Pass an optional batch count and timestamp (Unix milliseconds or seconds, or an ISO 8601 date) to produce 26-character collision-resistant unique IDs with format details.",
       "category": "Data Generation",
       "method": "GET",
       "path": "/v1/ulidgenerator",
@@ -11404,8 +11458,8 @@
           "name": "timestamp",
           "in": "query",
           "required": false,
-          "type": "integer",
-          "description": "Custom timestamp in milliseconds (optional, uses current time if not specified)",
+          "type": "string",
+          "description": "Custom time for the ULID (optional, uses current time if not specified): Unix milliseconds, Unix seconds (any value under 100000000000 is read as seconds), or an ISO 8601 date such as 2024-01-15T10:30:00Z",
           "example": 1609459200000
         }
       ]
@@ -11422,7 +11476,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "ISO country code (2 or 3 letter). Examples: US, USA, DE, DEU, GB, GBR",
+          "description": "ISO country code (2 or 3 letter) or the English country name. Examples: US, USA, DE, DEU, GB, GBR, Germany. UK is accepted for GB",
           "example": "USA"
         },
         {
@@ -11478,7 +11532,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "The Unicode character to lookup. Supply either character or codepoint.",
+          "description": "The Unicode character to lookup. Whitespace characters such as a no-break space or a tab are looked up as sent. Supply either character or codepoint.",
           "example": "👋"
         },
         {
@@ -11486,14 +11540,14 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "The Unicode codepoint in hex (e.g., '1F44B', 'U+1F44B' or '0x1F44B'); HTML entities (&#x1F44B; or &#128075;) and JS/JSON escapes (\\u{1F44B}, \\uD83D\\uDC4B) are accepted too. Supply either character or codepoint.",
+          "description": "The Unicode codepoint in hex (e.g., '1F44B', 'U+1F44B' or '0x1F44B'); HTML entities (&#x1F44B; or &#128075;) and JS/JSON escapes (\\u{1F44B}, \\uD83D\\uDC4B) are accepted too, as is a decimal code point too large to be hex (128075). Supply either character or codepoint.",
           "example": "1F44B"
         }
       ]
     },
     "unitconverter": {
       "title": "Unit Converter",
-      "description": "Unit Converter converts values between 200 units across 24 measures, from length, mass and volume to speed, pressure, data size, energy and electrical units. Pass a numeric value with source and target units (codes such as lb or km/h, or everyday names such as pounds, mph or °F) to get the converted result and unit abbreviations. On paid plans, precision sets the decimal places and conversions=true adds the value in every unit of the same measure.",
+      "description": "Unit Converter converts values between 204 units across 24 measures, from length, mass and volume to speed, pressure, data size, energy and electrical units. Pass a numeric value with source and target units (codes such as lb or km/h, or everyday names such as pounds, mph or °F) to get the converted result and unit abbreviations. On paid plans, precision sets the decimal places and conversions=true adds the value in every unit of the same measure.",
       "category": "Data Conversion",
       "method": "GET",
       "path": "/v1/unitconverter",
@@ -11617,7 +11671,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Timestamp format",
+          "description": "Timestamp format. When omitted, a value of 13 or more digits is read as milliseconds and the response adds timestamp_format_detected: true",
           "example": "seconds"
         },
         {
@@ -11724,7 +11778,7 @@
     },
     "urlunshortener": {
       "title": "URL Unshortener",
-      "description": "URL Unshortener expands shortened links to reveal their final destination URL and destination domain. Send any short link to inspect the resolved address and redirect count; paid plans add the full redirect chain.",
+      "description": "URL Unshortener expands shortened links to reveal their final destination URL and destination domain. Send any short link to inspect the resolved address, redirect count, final HTTP status and whether the link's own domain is a known URL shortener; paid plans add the full redirect chain with each hop's status, a phishing check on the destination, and loop and HTTPS-downgrade flags.",
       "category": "Domain Data",
       "method": "POST",
       "path": "/v1/urlunshortener",
@@ -11905,7 +11959,7 @@
     },
     "uuidgenerator": {
       "title": "UUID Generator",
-      "description": "UUID Generator is a UUID generator API that produces random RFC 4122 version 4 UUIDs on demand. Request single IDs or batches in standard lowercase, uppercase, or strings without hyphens.",
+      "description": "UUID Generator is a UUID generator API that produces random version 4 UUIDs, or time-ordered version 7 UUIDs (RFC 9562), on demand. Request single IDs or batches in standard lowercase, uppercase, or strings without hyphens.",
       "category": "Data Generation",
       "method": "GET",
       "path": "/v1/uuidgenerator",
@@ -11923,7 +11977,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "UUID version (only version 4 currently supported)",
+          "description": "UUID version: 4 (random, the default) or 7 (RFC 9562, Unix-millisecond timestamp first so IDs sort by creation time)",
           "example": 4
         },
         {
@@ -12282,7 +12336,7 @@
           "in": "body",
           "required": false,
           "type": "boolean",
-          "description": "Keep query strings on the scraped image URLs instead of trimming them"
+          "description": "Keep query strings on the scraped image URLs instead of trimming them. When false, an image-resizer URL such as /_next/image?url=... is replaced by the image it wraps"
         }
       ]
     },
@@ -12498,7 +12552,7 @@
     },
     "whoislookup": {
       "title": "WHOIS Lookup",
-      "description": "WHOIS Lookup is a domain WHOIS API that reads the registry's RDAP or WHOIS record for any domain and returns the registrar, creation and expiry dates, nameservers, EPP status codes explained in plain English, transfer-lock and privacy flags, the registrant country where it is published, and domain age in days and years.",
+      "description": "WHOIS Lookup is a domain WHOIS API that reads the registry's RDAP or WHOIS record for any domain and returns the registrar, creation and expiry dates, nameservers, EPP status codes explained in plain English, transfer-lock and privacy flags, the registrant country where it is published, and domain age in days and years. Paid plans add DNSSEC status, registrar abuse contacts, a trust score and the registrant's contact email or web form where the record publishes one.",
       "category": "Domain Data",
       "method": "GET",
       "path": "/v1/whoislookup",
@@ -12613,7 +12667,7 @@
     },
     "wordopposite": {
       "title": "Word Opposites",
-      "description": "Word Opposites looks up the opposites of any English word across all of its meanings, from Open English WordNet. Pass a word to receive an array of contrasting and opposing words, most direct first.",
+      "description": "Word Opposites looks up the opposites of any English word across all of its meanings, from Open English WordNet. Pass a word to receive an array of contrasting and opposing words, the word's main meaning first, plus the same opposites grouped by part of speech.",
       "category": "Text Processing",
       "method": "GET",
       "path": "/v1/wordopposite",
@@ -12759,7 +12813,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The words to convert to numbers, e.g. two hundred forty-five, minus seven, three point five or 2 million",
+          "description": "The words to convert to numbers, e.g. two hundred forty-five, minus seven, three point five, 2 million, twelve dollars and fifty cents, one and a half or nineteen eighty-four",
           "example": "seven thousand six hundred and twenty"
         }
       ]
@@ -12776,7 +12830,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The 2-letter country code you want to get the number of working days for",
+          "description": "The 2-letter country code you want to get the number of working days for (UK is accepted for GB)",
           "example": "US"
         },
         {
@@ -12931,7 +12985,7 @@
           "in": "query",
           "required": true,
           "type": "string",
-          "description": "The ZIP or postal code to look up. US: ZIP+4 (64082-1234) and ZIPs that lost their leading zero in a spreadsheet (2134 for 02134) are accepted. Elsewhere, spaces and hyphens are optional (SW1A 1AA or SW1A1AA)",
+          "description": "The ZIP or postal code to look up. US: ZIP+4 (64082-1234) and ZIPs that lost their leading zero in a spreadsheet (2134 for 02134) are accepted. Elsewhere, spaces and hyphens are optional (SW1A 1AA or SW1A1AA); a full Canadian, Dutch or Irish code (M5V 3L9, 1012 JS, D02 X285) resolves to its published first part and is flagged approximate",
           "example": "64082"
         },
         {

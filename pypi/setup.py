@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='apiverve-mcp',
-    version='1.1.6',
+    version='1.1.7',
     description='APIVerve MCP Server - Access 420+ APIs through the Model Context Protocol',
     long_description=open('README.md', encoding='utf-8').read(),
     long_description_content_type='text/markdown',

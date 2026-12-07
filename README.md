@@ -226,7 +226,7 @@ Credit costs vary by API complexity - simple APIs start at 1 credit per call.
 - **Protocol**: MCP 2025-06-18 (negotiates down to 2025-03-26 and 2024-11-05)
 - **Authentication**: OAuth 2.0 with PKCE, or `x-api-key` header
 - **Base URL**: `https://api.apiverve.com/v1/mcp`
-- **API Version**: 1.1.6
+- **API Version**: 1.1.7
 
 ### OAuth Endpoints
 
