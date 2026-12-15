@@ -1,11 +1,11 @@
 {
   "apiBase": "https://api.apiverve.com",
-  "version": "1.1.7",
-  "generatedAt": 1796674716422,
+  "version": "1.1.8",
+  "generatedAt": 1797303029542,
   "apis": {
     "acronymexpander": {
       "title": "Acronym Expander",
-      "description": "Acronym Expander resolves acronyms and abbreviations into their full meanings, each with a category and a short description. Submit any short term up to 20 characters to get up to five meanings, most common first, from a dataset of about 67,000 acronyms built from Wikidata, the US National Library of Medicine and US government lists.",
+      "description": "Acronym Expander resolves acronyms and abbreviations into their full meanings, each with a category and a short description. Submit any short term up to 20 characters to get up to five meanings, most common first, from a dataset of about 67,000 acronyms built from open encyclopedic reference data, the US National Library of Medicine and US government lists.",
       "category": "Text Processing",
       "method": "GET",
       "path": "/v1/acronymexpander",
@@ -171,7 +171,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Maximum number of types to return, 1-50",
+          "description": "Maximum number of types to return, 1-50; free plans get up to 5",
           "example": 10
         }
       ]
@@ -730,7 +730,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Maximum institutions to return (1-50)",
+          "description": "Maximum institutions to return (1-50); free plans get up to 5",
           "example": 10
         }
       ]
@@ -1712,6 +1712,39 @@
         }
       ]
     },
+    "celebritylookup": {
+      "title": "Celebrity Lookup",
+      "description": "Celebrity Lookup returns facts about famous people born in 1900 or later from their name: birth date and current age, birthplace, nationality, occupations and, for people who have died, the date and their age at death. Paid plans add height, net worth where one is on record, notable works, awards, education and the official website. Actors, musicians, athletes, business leaders, politicians and creators are covered.",
+      "category": "Entertainment",
+      "method": "GET",
+      "path": "/v1/celebritylookup",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Name to search, e.g. Taylor Swift; stage names, aliases and surnames also match. Use name or id",
+          "example": "Taylor Swift"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "APIVerve person id from an earlier response (the id field)",
+          "example": "pr_80o4r7k1"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum people to return for a name search (1-10)",
+          "example": 5
+        }
+      ]
+    },
     "charades": {
       "title": "Charades Generator",
       "description": "Charades Generator provides random words from curated categories perfect for playing the classic charades acting game.",
@@ -1838,7 +1871,7 @@
     },
     "citieslookup": {
       "title": "Cities Lookup",
-      "description": "Cities Lookup is a city search API that searches about 135,000 cities worldwide by name to find country codes, population counts and city size classifications, with an optional country filter. Paid plans add region codes, capital status, GeoJSON coordinates and up to 20 matches per search.",
+      "description": "Cities Lookup is a city search API that searches about 170,000 cities worldwide by name to find country codes, population counts and city size classifications, with an optional country filter. Paid plans add region codes, capital status, GeoJSON coordinates and up to 20 matches per search.",
       "category": "Geography",
       "method": "GET",
       "path": "/v1/citieslookup",
@@ -1866,6 +1899,39 @@
           "type": "integer",
           "description": "Limit number of cities that match your search criteria",
           "example": 5
+        }
+      ]
+    },
+    "citydemographics": {
+      "title": "City Demographics",
+      "description": "City Demographics is a census data API for every US city, town and census-designated place, built on the American Community Survey. Look up a city by name and get population and median household income on every plan; paid plans add age, income, education, housing, employment and race, and details=true adds commute, broadband, health insurance, poverty, language, veterans and housing age.",
+      "category": "Data Lookup",
+      "method": "GET",
+      "path": "/v1/citydemographics",
+      "params": [
+        {
+          "name": "city",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "City or town name (Austin, St. Louis, Nashville). \"Austin, TX\" also works without the state parameter",
+          "example": "Austin"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Two-letter state code or state name. Without it the most populous place with that name answers and otherMatches lists the rest",
+          "example": "TX"
+        },
+        {
+          "name": "details",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include the extended profile: commute, broadband, health insurance, poverty, language, veterans, age bands, housing age and rent burden",
+          "example": true
         }
       ]
     },
@@ -2158,6 +2224,23 @@
         }
       ]
     },
+    "companylogo": {
+      "title": "Company Logo",
+      "description": "Company Logo finds the logo and icons a company declares on its own website from its domain: apple-touch-icon, favicon and other icon links, web app manifest icons, the organization logo in its structured data and its social sharing image. It reads the site's home page live and returns the URLs with their declared sizes and formats; it does not host or alter the images. The Free plan returns the best logo; paid plans return every variant.",
+      "category": "Domain Data",
+      "method": "GET",
+      "path": "/v1/companylogo",
+      "params": [
+        {
+          "name": "domain",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Company domain or website URL, e.g. stripe.com",
+          "example": "github.com"
+        }
+      ]
+    },
     "companylookup": {
       "title": "Company Lookup",
       "description": "Company Lookup matches stock tickers, CIK numbers, company names, or SIC codes with official SEC registration records. It returns legal entity names, trading exchanges, tax EINs, Standard Industrial Classification codes, and registered business addresses.",
@@ -2283,7 +2366,7 @@
     },
     "costliving": {
       "title": "Cost of Living",
-      "description": "Cost of Living is a cost of living API that returns price-level indices for US states and metropolitan areas, with the US average at 100. Compare the relative cost of living between two states or cities and calculate salary equivalents for relocation decisions on paid plans.",
+      "description": "Cost of Living is a cost of living API that returns price-level indices for US states and metropolitan areas, with the US average at 100, plus Census median rent. Paid plans add median home value, household income and rent-to-income, and compare two states or cities with salary equivalents for relocation decisions.",
       "category": "Finance",
       "method": "GET",
       "path": "/v1/costliving",
@@ -2295,6 +2378,22 @@
           "type": "string",
           "description": "State name, state code (e.g., CA, NY), city name (e.g., Chicago, or Portland, ME) or 5-digit ZIP code (e.g., 78701).",
           "example": "California"
+        },
+        {
+          "name": "compare",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A second location to compare against, in the same forms as location. Returns both cost indices, the percent difference and the equivalent salary",
+          "example": "Denver"
+        },
+        {
+          "name": "salary",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Annual salary in location to convert into its equivalent in the compare location (default 100000)",
+          "example": 85000
         }
       ]
     },
@@ -2440,9 +2539,42 @@
         }
       ]
     },
+    "countybusinesspatterns": {
+      "title": "County Business Patterns",
+      "description": "County Business Patterns is a business statistics API built on the US Census Bureau survey of the same name. Look up a state, county or ZIP code and get its number of business establishments, employees and annual payroll, broken down by industry sector. Paid plans add employment, payroll and average pay per sector and establishment counts by employee size class.",
+      "category": "Data Lookup",
+      "method": "GET",
+      "path": "/v1/countybusinesspatterns",
+      "params": [
+        {
+          "name": "zip",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A 5-digit US ZIP code. Takes precedence over state and county",
+          "example": "78701"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Two-letter state code or state name. On its own it returns the state totals",
+          "example": "TX"
+        },
+        {
+          "name": "county",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "County name (Travis, Travis County, St. Louis city) or its 3- or 5-digit FIPS code; needs state, or pass \"Travis County, TX\"",
+          "example": "Travis"
+        }
+      ]
+    },
     "countydata": {
       "title": "County Data Lookup",
-      "description": "County Data Lookup is a county lookup API that retrieves income, poverty rate, and life expectancy for any US county by state and county name, along with its FIPS code and time zone. Paid plans add age demographics, educational attainment, health indicators, ZIP codes, and cost of living.",
+      "description": "County Data Lookup is a county lookup API that retrieves the population estimate, median household income, poverty rate and life expectancy for any US county by state and county name, with its FIPS code and time zone. Paid plans add age, education, health indicators, ZIP codes and cost of living, and details=true adds population change and the full Census profile: housing, employment, race, commute, broadband and insurance.",
       "category": "Geography",
       "method": "GET",
       "path": "/v1/countydata",
@@ -2462,6 +2594,14 @@
           "type": "string",
           "description": "The name of the US county to get data about (e.g. Jackson). Accents, punctuation, spacing and St/Saint are ignored, so Prince Georges, De Kalb and Saint Louis City match",
           "example": "Jackson"
+        },
+        {
+          "name": "details",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include population change (births, deaths, migration) and the ACS profile: income, housing, employment, race, commute, broadband, health insurance, poverty, language, veterans and housing age",
+          "example": true
         }
       ]
     },
@@ -2802,7 +2942,7 @@
     },
     "cvelookup": {
       "title": "CVE Lookup",
-      "description": "CVE Lookup returns a vulnerability by its CVE id: description, status, dates, severity, CVSS score, CWE weaknesses and whether it is known to be exploited (CISA KEV). Search by product or vendor, filtered by severity or year. Paid plans add every CVSS vector (4.0, 3.1, 3.0, 2.0), affected products with version ranges, references, KEV due dates and ransomware use, and the EPSS exploit probability. Data is refreshed weekly, so a CVE can be up to a week behind NVD.",
+      "description": "CVE Lookup returns a vulnerability by its CVE id: description, status, dates, severity, CVSS score, CWE weaknesses and whether it is known to be exploited (CISA KEV). Search by product or vendor, filtered by severity or year. Paid plans add every CVSS vector (4.0, 3.1, 3.0, 2.0), affected products with version ranges, references, KEV due dates and ransomware use, and the EPSS exploit probability. Data is refreshed daily, so a CVE can be up to a day behind NVD.",
       "category": "Security",
       "method": "GET",
       "path": "/v1/cvelookup",
@@ -2860,7 +3000,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Search results per page, 1-25 (10 when omitted)",
+          "description": "Search results per page, 1-25 (10 when omitted); free plans get up to 5",
           "example": 10
         },
         {
@@ -3509,6 +3649,31 @@
         }
       ]
     },
+    "economicindicators": {
+      "title": "US Economic Indicators",
+      "description": "US Economic Indicators is an economic indicators API for the monthly US Census Bureau releases: retail sales, housing starts, building permits, new home sales, construction spending, durable goods orders and business inventories. Every plan gets the latest value and period for each indicator; paid plans add the previous value, month-over-month and year-over-year change, and two years of history with history=true.",
+      "category": "Data Lookup",
+      "method": "GET",
+      "path": "/v1/economicindicators",
+      "params": [
+        {
+          "name": "indicator",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "One indicator or a comma-separated list; leave it out for all eleven. One of: retailsales, housingstarts, buildingpermits, housingcompletions, newhomesales, newhomesupply, constructionspending, durablegoods, corecapitalgoods, businessinventories, inventorysalesratio",
+          "example": "housingstarts"
+        },
+        {
+          "name": "history",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include the last 24 months for each indicator",
+          "example": true
+        }
+      ]
+    },
     "emaildisposablechecker": {
       "title": "Disposable Email Checker",
       "description": "Disposable Email Checker is a disposable email detection API that tests whether an email address belongs to a disposable or temp mail provider. Pass any email to get back the domain parsed from it and a true or false flag showing whether it is temporary. That also makes it a quick way to drop throwaway domains when you derive a company domain from a list of emails.",
@@ -3682,6 +3847,55 @@
         }
       ]
     },
+    "etfholdings": {
+      "title": "ETF Holdings",
+      "description": "ETF Holdings returns the portfolio an exchange-traded fund reported to the SEC on Form N-PORT: net assets, every position with its value, weight, CUSIP, ISIN, quantity and asset type, plus asset and country allocation and top-10 concentration. Look up by ETF ticker, SEC series id or CIK; unit investment trust ETFs such as SPY are covered.",
+      "category": "Finance",
+      "method": "GET",
+      "path": "/v1/etfholdings",
+      "params": [
+        {
+          "name": "ticker",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The ETF ticker, e.g. VOO, QQQ, SPY or ARKK. Any share class ticker of a fund works.",
+          "example": "VOO"
+        },
+        {
+          "name": "seriesId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The SEC series id of the fund, S followed by 9 digits. Use it for funds without a ticker.",
+          "example": "S000002839"
+        },
+        {
+          "name": "cik",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The SEC CIK of a single-fund registrant, such as a unit investment trust ETF (884394 for SPY). A trust with several funds answers with its series ids.",
+          "example": "884394"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Holdings to return, largest first, 1-1000. Paid plans default to 100; the Free plan returns the 10 largest.",
+          "example": 25
+        },
+        {
+          "name": "assetType",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only holdings of one N-PORT asset category: EC (common equity), EP (preferred), DBT (debt), STIV (short-term vehicles), RA (repos), LON (loans), ABS-MBS, DE, DIR, DFE and others.",
+          "example": "EC"
+        }
+      ]
+    },
     "ethereum": {
       "title": "Ethereum Price",
       "description": "Ethereum Price is an Ethereum price feed API that tracks the spot price and movement direction of Ethereum in US dollars. Paid plans add 172 currencies, market cap, 24-hour volume, supply, all-time highs, 1-hour to 1-year changes, 30-day stats, and hourly and 30-day daily history.",
@@ -3767,7 +3981,7 @@
           "in": "query",
           "required": false,
           "type": "number",
-          "description": "Search radius in kilometres, up to 80",
+          "description": "Search radius in kilometres, up to 80; free plans are capped at 25 km",
           "example": 10
         },
         {
@@ -3823,7 +4037,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Maximum number of stations to return, 1-100",
+          "description": "Maximum number of stations to return, 1-100; free plans get up to 10",
           "example": 20
         }
       ]
@@ -3874,6 +4088,31 @@
           "type": "boolean",
           "description": "Include the pair's rate for each of the last 24 hours (live rates only, not with date)",
           "example": true
+        }
+      ]
+    },
+    "executivecompensation": {
+      "title": "Executive Compensation",
+      "description": "Executive Compensation returns the pay-versus-performance table US companies file in their proxy statements: CEO total compensation from the Summary Compensation Table, compensation actually paid, the average for the other named executive officers, and total shareholder return against the peer group, per fiscal year from 2020. Look up by stock ticker or SEC CIK.",
+      "category": "Finance",
+      "method": "GET",
+      "path": "/v1/executivecompensation",
+      "params": [
+        {
+          "name": "ticker",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The company's stock ticker, e.g. MSFT",
+          "example": "MSFT"
+        },
+        {
+          "name": "cik",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The company's SEC Central Index Key, with or without leading zeros",
+          "example": "789019"
         }
       ]
     },
@@ -4100,7 +4339,7 @@
     },
     "filmography": {
       "title": "Filmography",
-      "description": "Filmography returns the films a person worked on, newest first, from their name or Wikidata id: each film's title, year and the person's roles in it, such as director and writer. Filter by role to get only the films someone directed or acted in. When several people share a name, the best-known comes first and the others are listed with a film they are known for. Covers the cast and crew of about 450,000 films.",
+      "description": "Filmography returns the films a person worked on, newest first, from their name or id: each film's title, year and the person's roles in it, such as director and writer. Filter by role to get only the films someone directed or acted in. When several people share a name, the best-known comes first and the others are listed with a film they are known for. Covers the cast and crew of about 450,000 films.",
       "category": "Entertainment",
       "method": "GET",
       "path": "/v1/filmography",
@@ -4118,8 +4357,8 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Wikidata id of the person, e.g. Q25191",
-          "example": "Q25191"
+          "description": "APIVerve person id from an earlier response (the id field)",
+          "example": "pr_d1lj5g28"
         },
         {
           "name": "role",
@@ -4361,6 +4600,47 @@
         }
       ]
     },
+    "geocoding": {
+      "title": "Geocoding",
+      "description": "Geocoding is a forward geocoding API that turns a city, town or postcode anywhere in the world into latitude and longitude. Get the country, region, time zone, a match confidence score and ranked alternates for ambiguous names like Springfield, narrowed by country and state. Paid plans add the population, county, nearest postcode and up to 20 results.",
+      "category": "Geography",
+      "method": "GET",
+      "path": "/v1/geocoding",
+      "params": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "A place name, optionally followed by a region or country after a comma (Springfield, IL or Paris, France), or a postal code (SW1A 1AA, 10115). Names in other languages match too (München)",
+          "example": "Springfield"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit results to one country: two-letter ISO code (US, GB, DE) or English country name",
+          "example": "US"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit results to a state, province or region, by code (IL, ENG) or name (Illinois, Bavaria); a county or district name also matches",
+          "example": "IL"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum results including the best match (1-20); free plans get up to 3",
+          "example": 5
+        }
+      ]
+    },
     "gibberishdetector": {
       "title": "Gibberish Detector",
       "description": "Gibberish Detector analyzes text using bigram frequency and vowel ratios to identify nonsensical or randomly generated content.",
@@ -4587,7 +4867,7 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Comma-separated list of algorithms, or 'all' for md5, sha1, sha256, sha384, sha512, blake2b512 and blake2s256. sha224, sha3-256, sha3-512 and ripemd160 are returned only when named. Hyphenated spellings such as SHA-256 and RIPEMD-160 are accepted",
+          "description": "Comma-separated list of algorithms, or 'all' for md5, sha1, sha256, sha384, sha512, blake2b512 and blake2s256. sha224, sha3-256, sha3-512, ripemd160 and crc32 (a checksum, not a cryptographic hash) are returned only when named. Hyphenated spellings such as SHA-256 and RIPEMD-160 are accepted",
           "example": "sha256,md5"
         }
       ]
@@ -4673,6 +4953,63 @@
         }
       ]
     },
+    "historicalfigures": {
+      "title": "Historical Figures",
+      "description": "Historical Figures returns facts about famous people from history: birth and death dates and places, nationality, occupations, era and the centuries they lived in. Search by name, or browse the best-known figures by occupation, country and century, for example 19th-century French painters. Paid plans add what each person is known for, positions held, awards and education. Covers rulers, scientists, artists, writers, explorers, religious and military leaders from antiquity to the 20th century.",
+      "category": "Reference Data",
+      "method": "GET",
+      "path": "/v1/historicalfigures",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Name to search, e.g. Abraham Lincoln; aliases and surnames also match",
+          "example": "Abraham Lincoln"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "APIVerve person id from an earlier response (the id field)",
+          "example": "pr_4fjvpxf8"
+        },
+        {
+          "name": "occupation",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Occupation to filter by, e.g. physicist, painter or president",
+          "example": "painter"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Country of citizenship to filter by, e.g. France or Roman Empire",
+          "example": "France"
+        },
+        {
+          "name": "century",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Century the person lived in: 19, 19th, or 5bc for the 5th century BC",
+          "example": "19"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum people to return (1-10)",
+          "example": 5
+        }
+      ]
+    },
     "hmac": {
       "title": "HMAC Generator",
       "description": "HMAC Generator creates Hash-based Message Authentication Codes for data integrity and authentication. Supports SHA-256, SHA-384, SHA-512, SHA-1, and MD5 algorithms.",
@@ -4724,6 +5061,31 @@
         }
       ]
     },
+    "hobbygenerator": {
+      "title": "Random Hobby Generator",
+      "description": "Random Hobby Generator returns a random hobby from a curated list of 162 hobbies, optionally from one category: creative, crafts, collecting, sports, outdoors, nature, games, music, food, learning, technology, fitness, performing or social. Paid plans add a short description and whether each hobby is indoor or outdoor, its cost, whether it is done solo or in a group and how hard it is to start, plus up to 10 hobbies per call.",
+      "category": "Lifestyle",
+      "method": "GET",
+      "path": "/v1/hobbygenerator",
+      "params": [
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Category to pick from",
+          "example": "crafts"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of distinct hobbies to return (1-10)",
+          "example": 3
+        }
+      ]
+    },
     "horoscope": {
       "title": "Horoscope",
       "description": "Horoscope fetches daily horoscope readings and sign details for any of the twelve zodiac signs. Pass a sign name to receive today's forecast text; paid tiers add birthdate lookups, mood, lucky numbers, sign compatibility, and sign facts like the ruling planet, opposite sign, brightest star and days until the sign's season. For entertainment purposes only.",
@@ -4746,6 +5108,111 @@
           "type": "string",
           "description": "daily (default), weekly or monthly",
           "example": "daily"
+        }
+      ]
+    },
+    "hospitallookup": {
+      "title": "Hospital Lookup",
+      "description": "Hospital Lookup is a US hospital directory API covering every Medicare-registered hospital. Search by name, CMS Certification Number, city, state or ZIP code and get the address, phone, hospital type, ownership, emergency services, county and time zone, while paid plans add radius search around a point, the CMS star rating, bed counts and certification dates.",
+      "category": "Health/Wellness",
+      "method": "GET",
+      "path": "/v1/hospitallookup",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Hospital name or words from it",
+          "example": "Northwestern Memorial"
+        },
+        {
+          "name": "ccn",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Six-character CMS Certification Number",
+          "example": "140281"
+        },
+        {
+          "name": "city",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "City",
+          "example": "Chicago"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Two-letter state",
+          "example": "IL"
+        },
+        {
+          "name": "zip",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Five-digit ZIP code",
+          "example": "60611"
+        },
+        {
+          "name": "latitude",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Latitude of the point to search around (with longitude)",
+          "example": 41.8781
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Longitude of the point to search around (with latitude)",
+          "example": -87.6298
+        },
+        {
+          "name": "radius",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Search radius around the point; defaults to 15 miles or 25 km, capped at 250 km",
+          "example": 10
+        },
+        {
+          "name": "unit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Unit for radius and distance",
+          "example": "miles"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Hospital type contains this text, e.g. critical access, psychiatric, childrens",
+          "example": "critical access"
+        },
+        {
+          "name": "emergency",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Only hospitals that do (true) or do not (false) provide emergency services",
+          "example": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum hospitals to return (1-50); free plans get up to 5",
+          "example": 10
         }
       ]
     },
@@ -5303,7 +5770,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Maximum PIN codes to return for searches (1-50)",
+          "description": "Maximum PIN codes to return for searches (1-50); free plans get up to 5",
           "example": 10
         }
       ]
@@ -5769,7 +6236,7 @@
     },
     "ipdemographics": {
       "title": "IP Demographics",
-      "description": "IP Demographics combines IP geolocation with Census demographic data to provide demographic information for any IP address. Get location, income, education, and housing data based on the IP's geographic location. Demographics cover US ZIP codes; other locations return the location with demographics set to null.",
+      "description": "IP Demographics combines IP geolocation with Census demographic data to provide demographic information for any IP address. Get location, income, education, and housing data based on the IP's geographic location. Demographics cover US ZIP codes; other locations return the location with demographics set to null. Paid plans can also pass details=true for an extended profile: commute times and modes, broadband, health insurance, poverty, languages spoken, veterans, age bands and housing age.",
       "category": "Data Lookup",
       "method": "GET",
       "path": "/v1/ipdemographics",
@@ -5781,6 +6248,14 @@
           "type": "string",
           "description": "IPv4 or IPv6 address",
           "example": "173.172.81.20"
+        },
+        {
+          "name": "details",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include the extended profile: commute, broadband, health insurance, poverty, language, veterans, age bands, housing age and rent burden",
+          "example": true
         }
       ]
     },
@@ -5798,6 +6273,63 @@
           "type": "string",
           "description": "The IP address for which you want to get the location data (e.g., 173.172.81.20)",
           "example": "173.172.81.20"
+        }
+      ]
+    },
+    "ipocalendar": {
+      "title": "IPO Calendar",
+      "description": "IPO Calendar returns US initial public offerings from SEC EDGAR: companies that filed an S-1, F-1 or S-11 registration, when it went effective, when it priced and any withdrawal, with the proposed ticker, exchange, price range, offer price, shares offered and deal size read from the prospectus cover. Query a date range, or look up by company name or ticker.",
+      "category": "Finance",
+      "method": "GET",
+      "path": "/v1/ipocalendar",
+      "params": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Start date (YYYY-MM-DD) for the deal's latest activity: priced, withdrawn, effective or last filing. Defaults to 30 days before to.",
+          "example": "2026-11-01"
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "End date (YYYY-MM-DD). Defaults to today, or 30 days after from. The range can span up to 366 days.",
+          "example": "2026-11-30"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "filed, effective, priced, withdrawn, or upcoming (filed or effective)",
+          "example": "priced"
+        },
+        {
+          "name": "company",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Part of the company name, at least 2 letters or digits. Searches every deal on record, not just the date range.",
+          "example": "Reformation"
+        },
+        {
+          "name": "ticker",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The proposed or listed ticker. Searches every deal on record.",
+          "example": "REF"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Results to return, 1-200. Paid plans default to 50; the Free plan returns 10.",
+          "example": 25
         }
       ]
     },
@@ -6927,6 +7459,47 @@
         }
       ]
     },
+    "mcclookup": {
+      "title": "MCC Code Lookup",
+      "description": "MCC Code Lookup turns a merchant category code (MCC) into its description, or finds the codes for a kind of business by keyword such as restaurant, gas station or uber. Codes inside the airline, car rental and hotel ranges come back with their range group. Paid plans add a broad category, IRS reportability with the exemption when there is one, a travel and entertainment (T&E) flag and batches of up to 50 codes.",
+      "category": "Finance",
+      "method": "GET",
+      "path": "/v1/mcclookup",
+      "params": [
+        {
+          "name": "code",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "One MCC, or several separated by commas (up to 5 on Free, 50 on paid plans). A range such as 3000-3299 returns the range group",
+          "example": "5812"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Keywords to search code descriptions and categories. Everyday words work too, such as coffee, gas station, uber or atm",
+          "example": "restaurant"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only return codes in this broad category, alone to browse it or with search to narrow it: agricultural, contractors, airlines, car_rental, lodging, travel, transportation, utilities_telecom, wholesale, retail, grocery, automotive, clothing, restaurants, direct_marketing, financial, gambling, personal_services, business_services, repair, entertainment, healthcare, professional, education, organizations or government",
+          "example": "restaurants"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum search or category results (1-25); free plans get up to 5",
+          "example": 10
+        }
+      ]
+    },
     "meetingtimeconverter": {
       "title": "Meeting Time Converter",
       "description": "Meeting Time Converter transforms meeting times between any two timezones, calculating time differences and UTC offsets for global coordination.",
@@ -7060,7 +7633,7 @@
     },
     "mimetypelookup": {
       "title": "MIME Type Lookup",
-      "description": "MIME Type Lookup matches file extensions to MIME types, categories, and default character encodings, or returns matching extensions for any media type. Paid plans add gzip compressibility flags, the registry that defines each type (IANA, Apache or nginx), and every extension sharing that type.",
+      "description": "MIME Type Lookup matches file extensions to MIME types, categories, and default character encodings, or returns matching extensions for any media type. Paid plans add gzip compressibility flags, the registry that defines each type (IANA, Apache or nginx), every extension sharing that type, and whether IANA lists the type as registered, deprecated or obsolete.",
       "category": "Reference Data",
       "method": "GET",
       "path": "/v1/mimetypelookup",
@@ -7095,7 +7668,7 @@
           "in": "query",
           "required": false,
           "type": "number",
-          "description": "Year to get minimum wage for (e.g., 2020). Defaults to current year.",
+          "description": "Year to get minimum wage for (e.g., 2020). Defaults to current year. Next year returns the rate enacted for January 1.",
           "example": 2024
         }
       ]
@@ -7449,7 +8022,7 @@
     },
     "movielookup": {
       "title": "Movie Lookup",
-      "description": "Movie Lookup returns the record of a film from its title, IMDb id or Wikidata id: release year and date, runtime, genres, countries, languages, director and cast. Paid plans add writers, producers, composer, cinematographer, editor, studios, distributors, awards, box office, budget, filming locations, franchise links and a 0-100 movie rating with acclaim and popularity scores. Covers about 450,000 films and filmed works: features, animation, documentaries, shorts, TV films, music videos and more.",
+      "description": "Movie Lookup returns the record of a film from its title, IMDb id or APIVerve id: release year and date, runtime, genres, countries, languages, director and cast. Paid plans add writers, producers, composer, cinematographer, editor, studios, distributors, awards, box office, budget, filming locations, franchise links and a 0-100 movie rating with acclaim and popularity scores. Covers about 450,000 films and filmed works: features, animation, documentaries, shorts, TV films, music videos and more.",
       "category": "Entertainment",
       "method": "GET",
       "path": "/v1/movielookup",
@@ -7483,8 +8056,8 @@
           "in": "query",
           "required": false,
           "type": "string",
-          "description": "Wikidata id, e.g. Q25188",
-          "example": "Q25188"
+          "description": "APIVerve film id from an earlier Movie Lookup or Filmography response (the id field)",
+          "example": "fm_c2ui8qx5"
         },
         {
           "name": "limit",
@@ -7567,6 +8140,55 @@
         }
       ]
     },
+    "mutualfundholdings": {
+      "title": "Mutual Fund Holdings",
+      "description": "Mutual Fund Holdings returns the portfolio a mutual fund reported to the SEC on Form N-PORT: net assets, every position with its value, weight, CUSIP, ISIN, quantity and asset type, coupon and maturity for bonds, plus asset and country allocation and top-10 concentration. Look up by any share class ticker or the SEC series id.",
+      "category": "Finance",
+      "method": "GET",
+      "path": "/v1/mutualfundholdings",
+      "params": [
+        {
+          "name": "ticker",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The mutual fund ticker of any share class, e.g. VFIAX, FXAIX or CPOAX.",
+          "example": "VFIAX"
+        },
+        {
+          "name": "seriesId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The SEC series id of the fund, S followed by 9 digits. Use it for funds without a ticker.",
+          "example": "S000002839"
+        },
+        {
+          "name": "cik",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The SEC CIK of a single-fund registrant. A trust with several funds answers with its series ids.",
+          "example": "884394"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Holdings to return, largest first, 1-1000. Paid plans default to 100; the Free plan returns the 10 largest.",
+          "example": 25
+        },
+        {
+          "name": "assetType",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only holdings of one N-PORT asset category: EC (common equity), EP (preferred), DBT (debt), STIV (short-term vehicles), RA (repos), LON (loans), ABS-MBS, DE, DIR, DFE and others.",
+          "example": "EC"
+        }
+      ]
+    },
     "mxlookup": {
       "title": "MX Lookup",
       "description": "MX Lookup queries DNS to find MX records for any domain. It returns an array of mail exchange hostnames and their priority routing values in real time.",
@@ -7628,7 +8250,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Maximum search results (1-50)",
+          "description": "Maximum search results (1-50); free plans get up to 10",
           "example": 10
         }
       ]
@@ -8406,7 +9028,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Results per page, 1-25 (10 when omitted)",
+          "description": "Results per page, 1-25 (10 when omitted); free plans get up to 5",
           "example": 10
         },
         {
@@ -8995,6 +9617,47 @@
         }
       ]
     },
+    "propertytaxrates": {
+      "title": "Property Tax Rates",
+      "description": "Property Tax Rates is a property tax rate API that returns the effective property tax rate for about 3,200 US counties and Puerto Rico municipios from US Census data. Look up a county by name and state, by FIPS code or by ZIP code and get its effective rate, while paid plans add the median real estate taxes paid (with and without a mortgage), the median home value, the state and national average rates, and the county's national and in-state rank and percentile.",
+      "category": "Finance",
+      "method": "GET",
+      "path": "/v1/propertytaxrates",
+      "params": [
+        {
+          "name": "county",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "County name, with or without County, Parish or Borough (Cook, Orleans Parish, St. Louis city). Needs state",
+          "example": "Cook"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Two-letter state code or state name, used with county",
+          "example": "IL"
+        },
+        {
+          "name": "fips",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Five-digit county FIPS code",
+          "example": "17031"
+        },
+        {
+          "name": "zip",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Five-digit US ZIP code or ZIP+4; resolves to the county holding most of the ZIP's land",
+          "example": "60601"
+        }
+      ]
+    },
     "punycode": {
       "title": "Punycode Converter",
       "description": "Convert between Unicode and Punycode for internationalized domain names (IDN).",
@@ -9331,6 +9994,55 @@
           "type": "boolean",
           "description": "Include an AI-generated face avatar for each identity",
           "example": true
+        }
+      ]
+    },
+    "randomimage": {
+      "title": "Random Image",
+      "description": "Random Image returns a random photo from a curated set of about 275 public-domain and CC0 photos in five categories: nature, city, animals, food and abstract. Each result is a download link to our own copy with its width and height, in a small (500px) or medium (1280px) size. Paid plans add custom sizes up to 1920px and up to 5 images per call.",
+      "category": "Images",
+      "method": "GET",
+      "path": "/v1/randomimage",
+      "params": [
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Category to pick from",
+          "example": "nature"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "small (500px wide) or medium (1280px wide)",
+          "example": "medium"
+        },
+        {
+          "name": "width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Custom maximum width in pixels (16-1920); the image is resized to fit, never cropped",
+          "example": 800
+        },
+        {
+          "name": "height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Custom maximum height in pixels (16-1920)",
+          "example": 600
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of distinct images to return (1-5)",
+          "example": 3
         }
       ]
     },
@@ -9833,7 +10545,7 @@
     },
     "salestax": {
       "title": "Sales Tax Lookup",
-      "description": "Sales Tax Lookup is a US sales tax rate API: send a ZIP or ZIP+4 code or a two-letter state code and get the current combined sales tax rate, city and state back as JSON. Paid plans add the state, county, city and special district rates that make it up, and whether the state taxes at origin or destination.",
+      "description": "Sales Tax Lookup is a US sales tax rate API: send a ZIP or ZIP+4 code or a two-letter state code and get the current combined sales tax rate, city and state back as JSON. Paid plans add the state, county, city and special district rates that make it up, whether the state taxes at origin or destination, the other rates paid inside a ZIP that crosses tax lines, and the next announced rate change.",
       "category": "Finance",
       "method": "GET",
       "path": "/v1/salestax",
@@ -9850,7 +10562,7 @@
     },
     "salestaxcalculator": {
       "title": "Sales Tax Calculator",
-      "description": "Sales Tax Calculator is a US sales tax calculation API: send an order amount with a ZIP code or state and get the combined rate, the tax amount and the order total back as JSON. Paid plans split both the rate and the tax amount by state, county, city and special district.",
+      "description": "Sales Tax Calculator is a US sales tax calculation API: send an order amount with a ZIP code or state and get the combined rate, the tax amount and the order total back as JSON. Paid plans split both the rate and the tax amount by state, county, city and special district, price the order at the other rates inside a ZIP that crosses tax lines, and show the tax at the next announced rate.",
       "category": "Finance",
       "method": "GET",
       "path": "/v1/salestaxcalculator",
@@ -10390,6 +11102,31 @@
           "type": "string",
           "description": "The domain to validate the SPF record for. Any DNS name works, including SPF include targets with an underscore label such as _spf.google.com",
           "example": "myspace.com"
+        }
+      ]
+    },
+    "sportsteams": {
+      "title": "Sports Teams",
+      "description": "Sports Teams returns facts about every current team in the NBA, NFL, MLB, NHL, MLS and WNBA: league, sport, city, home venue and year founded. Search by team name, nickname or city, or list every team in a league. Paid plans add venue capacity, the official website and team nicknames. Facts only: no live scores, schedules or player stats.",
+      "category": "Entertainment",
+      "method": "GET",
+      "path": "/v1/sportsteams",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Team name, nickname or city, e.g. Lakers, Bronx Bombers or Boston. Use name, league or both",
+          "example": "Lakers"
+        },
+        {
+          "name": "league",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "League: nba, nfl, mlb, nhl, mls or wnba",
+          "example": "nba"
         }
       ]
     },
@@ -11596,7 +12333,7 @@
     },
     "universitylookup": {
       "title": "University Lookup",
-      "description": "University Lookup is a university search and academic domain API covering about 12,000 institutions worldwide. Search by name and country, or pass a domain or email address to learn whether it belongs to a university, and for US institutions get IPEDS details such as control, level and highest degree, while paid plans add enrollment, admission rate and tuition.",
+      "description": "University Lookup is a university search and academic domain API covering about 12,000 institutions worldwide. Search by name and country, or pass a domain or email address to learn whether it belongs to a university, and for US institutions get IPEDS details such as control, level and highest degree, while paid plans add enrollment, admission rate and tuition. Searches return up to 5 results per call on the Free plan and up to 50 on paid plans.",
       "category": "Reference Data",
       "method": "GET",
       "path": "/v1/universitylookup",
@@ -11646,7 +12383,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Maximum universities to return (1-50)",
+          "description": "Maximum universities to return (1-50); free plans get up to 5",
           "example": 10
         }
       ]
@@ -12115,7 +12852,7 @@
           "in": "query",
           "required": false,
           "type": "integer",
-          "description": "Vehicles per page, 1-50",
+          "description": "Vehicles per page, 1-50; free plans get up to 5",
           "example": 20
         },
         {
@@ -12224,6 +12961,63 @@
           "type": "string",
           "description": "The IP address you want to check for VPN usage",
           "example": "103.62.49.210"
+        }
+      ]
+    },
+    "warnnotices": {
+      "title": "WARN Notices",
+      "description": "WARN Notices is a WARN Act notices API that searches the layoff and closure notices employers file with state labor departments, covering California, New Jersey, Ohio, Texas and Virginia. Search by company name, state and date range to get each notice's company, state, city, notice date, effective date and whether it is a closure or a layoff, while paid plans add the number of employees affected and the site's street address, county and ZIP code.",
+      "category": "Finance",
+      "method": "GET",
+      "path": "/v1/warnnotices",
+      "params": [
+        {
+          "name": "company",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Company name or part of it; every word must start a word of the name",
+          "example": "Genentech"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Two-letter code of a covered state: CA, NJ, OH, TX or VA. Omit to search all",
+          "example": "TX"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only notices of this type: closure, layoff or relocation",
+          "example": "closure"
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Earliest notice date, YYYY-MM-DD. Defaults to 365 days before to; the window can span at most 3 years",
+          "example": "2026-01-01"
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Latest notice date, YYYY-MM-DD. Defaults to today, or a year after from",
+          "example": "2026-12-31"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum notices to return (1-50); free plans get up to 5",
+          "example": 25
         }
       ]
     },
@@ -13008,7 +13802,7 @@
     },
     "zipdemographics": {
       "title": "ZIP Demographics",
-      "description": "ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition.",
+      "description": "ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition. Paid plans can also pass details=true for an extended profile: commute times and modes, broadband, health insurance, poverty, languages spoken, veterans, age bands and housing age.",
       "category": "Data Lookup",
       "method": "GET",
       "path": "/v1/zipdemographics",
@@ -13020,6 +13814,14 @@
           "type": "string",
           "description": "5-digit US ZIP code (ZIP+4 like 78701-1234 and ZIPs whose leading zero a spreadsheet dropped, like 2108, are accepted)",
           "example": "90210"
+        },
+        {
+          "name": "details",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include the extended profile: commute, broadband, health insurance, poverty, language, veterans, age bands, housing age and rent burden",
+          "example": true
         }
       ]
     }

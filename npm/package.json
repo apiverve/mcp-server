@@ -1,7 +1,7 @@
 {
   "name": "@apiverve/mcp-server",
-  "version": "1.1.7",
-  "description": "APIVerve MCP Server - Access 420+ APIs through the Model Context Protocol",
+  "version": "1.1.8",
+  "description": "APIVerve MCP Server - Access 438+ APIs through the Model Context Protocol",
   "main": "index.js",
   "bin": {
     "apiverve-mcp": "./bin/install.js"
